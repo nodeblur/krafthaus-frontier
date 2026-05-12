@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>Krafthaus Admin</title>
+  <link rel="icon" href="/favicon.png?v=20260316b"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <style>
+    :root {
+      --admin-bg: #f4f6fb;
+      --admin-surface: #ffffff;
+      --admin-line: #d3ddef;
+      --admin-ink: #12213a;
+      --admin-muted: #5d6e8a;
+      --admin-accent: #ff8b3d;
+      --admin-ok: #0f7a4f;
+      --admin-warn: #b36a08;
+      --admin-fail: #9b2f2f;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--admin-bg);
+      color: var(--admin-ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .admin-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .admin-topbar {
+      border: 1px solid var(--admin-line);
+      background: var(--admin-surface);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--admin-ink);
+      font-weight: 750;
+      font-size: 1.05rem;
+    }
+
+    .admin-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+
+    .admin-topbar-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-link {
+      color: #345390;
+      text-decoration: none;
+      font-weight: 620;
+      font-size: 0.92rem;
+    }
+
+    .admin-panel {
+      border: 1px solid var(--admin-line);
+      background: var(--admin-surface);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .admin-filter-row {
+      margin-top: 4px;
+    }
+
+    .admin-filter {
+      min-width: 94px;
+      justify-content: center;
+    }
+
+    .admin-filter.is-active {
+      background: #dfe8f8;
+      border-color: #b9c9e9;
+      color: #1f3459;
+    }
+
+    .admin-row input {
+      min-width: 220px;
+      flex: 1 1 320px;
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #f9fbff;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--admin-ink);
+    }
+
+    .admin-row input[type="checkbox"] {
+      min-width: 0;
+      width: auto;
+      flex: 0 0 auto;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
+    }
+
+    .admin-tools-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .admin-inline-field {
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      padding: 8px;
+      background: #fbfdff;
+    }
+
+    .admin-inline-field .admin-row {
+      margin-top: 2px;
+    }
+
+    .admin-inline-field input,
+    .admin-inline-field select {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .admin-inline-field textarea {
+      min-width: 0;
+      width: 100%;
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #f9fbff;
+      padding: 9px 10px;
+      color: var(--admin-ink);
+      font: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .admin-live-case-field {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 8px;
+    }
+
+    .admin-live-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .admin-credit-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.1fr 0.9fr 0.7fr;
+      gap: 8px;
+    }
+
+    .admin-credit-actions {
+      align-items: stretch;
+    }
+
+    .admin-credit-actions input {
+      flex: 1 1 260px;
+    }
+
+    .admin-live-links {
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .admin-tools-note {
+      font-size: 0.84rem;
+      line-height: 1.3;
+    }
+
+    .admin-btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--admin-accent);
+      color: #2b1706;
+      font: inherit;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .admin-btn.secondary {
+      background: #eef3fb;
+      border-color: var(--admin-line);
+      color: #2c3f67;
+    }
+
+    .admin-btn.ghost {
+      background: #fff;
+      border-color: var(--admin-line);
+      color: #2c3f67;
+    }
+
+    .admin-status {
+      margin: 0;
+      color: var(--admin-muted);
+      font-size: 0.92rem;
+    }
+
+    .admin-status.ok { color: var(--admin-ok); }
+    .admin-status.warn { color: var(--admin-warn); }
+    .admin-status.fail { color: var(--admin-fail); }
+
+    .admin-status.queue-workline {
+      font-weight: 640;
+    }
+
+    .admin-queue {
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin-item {
+      border: 1px solid var(--admin-line);
+      border-radius: 12px;
+      background: var(--admin-surface);
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin-item.sla-warn {
+      border-color: #eecf9b;
+      box-shadow: inset 0 0 0 1px rgba(238, 207, 155, 0.35);
+    }
+
+    .admin-item.sla-risk {
+      border-color: #ebadad;
+      box-shadow: inset 0 0 0 1px rgba(235, 173, 173, 0.45);
+    }
+
+    .admin-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-item-title {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+
+    .admin-item-sub {
+      margin: 0;
+      color: var(--admin-muted);
+      font-size: 0.88rem;
+    }
+
+    .admin-kv {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .admin-kv div {
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #f8fbff;
+      display: grid;
+      gap: 2px;
+    }
+
+    .admin-kv span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--admin-muted);
+      font-weight: 720;
+    }
+
+    .admin-kv strong {
+      font-size: 0.96rem;
+      line-height: 1.2;
+      color: var(--admin-ink);
+      word-break: break-word;
+    }
+
+    .admin-notes {
+      margin: 0;
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #fbfdff;
+      padding: 10px;
+      white-space: pre-wrap;
+      color: #24385f;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .admin-edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .admin-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .admin-field label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--admin-muted);
+      font-weight: 720;
+    }
+
+    .admin-field input,
+    .admin-field textarea {
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #f9fbff;
+      padding: 9px 10px;
+      color: var(--admin-ink);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+
+    .admin-field textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .admin-field.compact {
+      min-width: 180px;
+      flex: 1 1 220px;
+    }
+
+    .admin-field select {
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #f9fbff;
+      padding: 9px 10px;
+      color: var(--admin-ink);
+      font: inherit;
+      font-size: 0.92rem;
+      min-height: 40px;
+    }
+
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-next-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1 1 100%;
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #f8fbff;
+      padding: 10px;
+    }
+
+    .admin-next-step-note {
+      margin: 0;
+      color: #29446f;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      flex: 1 1 260px;
+    }
+
+    .admin-next-step-note strong {
+      color: #163361;
+    }
+
+    .admin-result {
+      margin: 0;
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #f8fbff;
+      padding: 9px 10px;
+      color: #22385d;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      white-space: pre-wrap;
+    }
+
+    .admin-result.ok {
+      border-color: #b7e2cf;
+      background: #eefaf3;
+      color: #1a5f3f;
+    }
+
+    .admin-result.warn {
+      border-color: #f2dfb1;
+      background: #fff9ec;
+      color: #7b5a17;
+    }
+
+    .admin-result.fail {
+      border-color: #efc3c3;
+      background: #fff0f0;
+      color: #7d2e2e;
+    }
+
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      font-weight: 760;
+      text-transform: uppercase;
+      border: 1px solid var(--admin-line);
+      background: #eef3fc;
+      color: #355181;
+    }
+
+    .admin-pill.submitted {
+      background: #f3f5fb;
+      color: #4f5f7c;
+    }
+
+    .admin-pill.scope_confirmed,
+    .admin-pill.payment_pending {
+      background: #fff5e9;
+      color: #8a5a10;
+      border-color: #f0d7b0;
+    }
+
+    .admin-pill.payment_confirmed,
+    .admin-pill.in_execution {
+      background: #e8f7ef;
+      color: #1c6e43;
+      border-color: #bfe4cf;
+    }
+
+    .admin-pill.needs_attention {
+      background: #fff5e9;
+      color: #915c11;
+      border-color: #f0d1a0;
+    }
+
+    .admin-pill.delivered {
+      background: #e7f0ff;
+      color: #1f4d92;
+      border-color: #bed2f4;
+    }
+
+    .admin-pill.closed {
+      background: #f0f1f4;
+      color: #49556b;
+      border-color: #d3d8e2;
+    }
+
+    .admin-pill.lane {
+      background: #eef2fb;
+      color: #3c5d95;
+      border-color: #c4d3ed;
+    }
+
+    .admin-pill.lane-option_shaping {
+      background: #fff0e2;
+      color: #9a5714;
+      border-color: #f0cb9b;
+    }
+
+    .admin-pill.lane-ready {
+      background: #e8f6ef;
+      color: #216f46;
+      border-color: #bedfcd;
+    }
+
+    .admin-pill.sla {
+      background: #edf3ff;
+      border-color: #c6d4f0;
+      color: #30548d;
+    }
+
+    .admin-pill.sla.sla-warn {
+      background: #fff6e9;
+      border-color: #efcf99;
+      color: #9a5917;
+    }
+
+    .admin-pill.sla.sla-risk {
+      background: #fff1f1;
+      border-color: #ebb6b6;
+      color: #99313a;
+    }
+
+    .admin-pill.local-test {
+      background: #f1f0ff;
+      border-color: #cbc5f8;
+      color: #5a46a7;
+    }
+
+    .admin-pill.packet {
+      background: #eef2fb;
+      border-color: #c4d3ed;
+      color: #3c5d95;
+    }
+
+    .admin-pill.packet-review_required {
+      background: #fff5e9;
+      border-color: #f0d1a0;
+      color: #915c11;
+    }
+
+    .admin-pill.packet-run_ready,
+    .admin-pill.packet-decided {
+      background: #e8f7ef;
+      border-color: #bfe4cf;
+      color: #1c6e43;
+    }
+
+    .admin-pill.packet-delivered {
+      background: #e7f0ff;
+      border-color: #bed2f4;
+      color: #1f4d92;
+    }
+
+    .admin-pill.review-status {
+      background: #f5f7fb;
+      border-color: #d9dfeb;
+      color: #50627b;
+    }
+
+    .admin-pill.review-blocked {
+      background: #fff1f1;
+      border-color: #ebb6b6;
+      color: #99313a;
+    }
+
+    .admin-pill.review-validated {
+      background: #e8f7ef;
+      border-color: #bfe4cf;
+      color: #1c6e43;
+    }
+
+    .admin-item-sla {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--admin-muted);
+      line-height: 1.3;
+    }
+
+    .admin-item-sla.warn {
+      color: var(--admin-warn);
+    }
+
+    .admin-item-sla.risk {
+      color: var(--admin-fail);
+      font-weight: 680;
+    }
+
+    .admin-field.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .admin-timeline {
+      border: 1px solid var(--admin-line);
+      border-radius: 10px;
+      background: #fbfdff;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .admin-timeline h4 {
+      margin: 0;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--admin-muted);
+      font-weight: 760;
+    }
+
+    .admin-timeline ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .admin-timeline li {
+      display: grid;
+      gap: 2px;
+      border-top: 1px dashed #dbe4f4;
+      padding-top: 6px;
+    }
+
+    .admin-timeline li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .admin-timeline strong {
+      color: #20375d;
+      font-size: 0.9rem;
+      line-height: 1.25;
+    }
+
+    .admin-timeline span {
+      color: var(--admin-muted);
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+
+    @media (max-width: 940px) {
+      .admin-tools-grid,
+      .admin-kv,
+      .admin-edit-grid,
+      .admin-live-grid,
+      .admin-credit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .admin-tools-grid,
+      .admin-kv,
+      .admin-edit-grid,
+      .admin-live-grid,
+      .admin-credit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-topbar">
+      <a class="admin-brand" href="/">
+        <img src="/favicon.png?v=20260316b" alt="Krafthaus"/>
+        <span>Krafthaus Admin Queue</span>
+      </a>
+      <nav class="admin-topbar-links" aria-label="Admin shortcuts">
+        <a class="admin-link" href="/" target="_blank" rel="noopener">Homepage</a>
+        <a class="admin-link" href="/api/decision-metrics" target="_blank" rel="noopener">Decision metrics API</a>
+        <a class="admin-link" href="/workspace?run=1" target="_blank" rel="noopener">Run decision page</a>
+      </nav>
+    </header>
+
+    <section class="admin-panel">
+      <div class="admin-row">
+        <input id="admin-token" type="password" placeholder="Enter KRAFTHAUS_ADMIN_TOKEN"/>
+        <button class="admin-btn" id="admin-connect" type="button">Connect</button>
+        <button class="admin-btn secondary" id="admin-refresh" type="button" disabled>Refresh queue</button>
+      </div>
+      <div class="admin-tools-grid">
+        <div class="admin-field admin-inline-field">
+          <label for="admin-search">Search queue</label>
+          <input id="admin-search" type="search" placeholder="Company, email, decision ID, question, decision type"/>
+        </div>
+        <div class="admin-field admin-inline-field">
+          <label for="admin-scenario-template">Scenario lab (local-only)</label>
+          <div class="admin-row">
+            <select id="admin-scenario-template">
+              <option value="pricing_anchor">Pricing anchor (ready lane)</option>
+              <option value="onboarding_gate">Onboarding gate (ready lane)</option>
+              <option value="retention_offer">Retention offer (ready lane)</option>
+              <option value="feature_priority">Feature priority (ready lane)</option>
+              <option value="option_shaping">Option-shaping draft (needs shaping)</option>
+            </select>
+            <button class="admin-btn secondary" id="admin-add-scenario" type="button">Add test scenario</button>
+          </div>
+        </div>
+        <div class="admin-field admin-inline-field">
+          <label for="admin-credit-user-id">Credit wallet lookup + manual adjustment</label>
+          <div class="admin-credit-grid">
+            <input id="admin-credit-user-id" type="text" placeholder="Clerk user ID (preferred)"/>
+            <input id="admin-credit-email" type="email" placeholder="Email fallback"/>
+            <select id="admin-credit-mode">
+              <option value="add">Add credits</option>
+              <option value="set">Set exact balance</option>
+            </select>
+            <input id="admin-credit-amount" type="number" min="0" step="1" value="10" placeholder="Credits"/>
+          </div>
+          <div class="admin-row admin-credit-actions">
+            <input id="admin-credit-reason" type="text" placeholder="Reason or note (optional)"/>
+            <button class="admin-btn secondary" id="admin-credit-lookup" type="button">Lookup user</button>
+            <button class="admin-btn" id="admin-credit-apply" type="button">Apply credits</button>
+          </div>
+          <p class="admin-status admin-tools-note" id="admin-credit-status">
+            Use Clerk user ID from the signed-in workspace for exact matches. Email lookup is fallback only.
+          </p>
+        </div>
+        <div class="admin-field admin-inline-field admin-live-case-field">
+          <label for="admin-live-question">Live case snapshot generator (site-facing)</label>
+          <input
+            id="admin-live-question"
+            type="text"
+            placeholder="Decision question"
+            value="Should we use overage or burst packs for extra API usage?"
+          />
+          <div class="admin-live-grid">
+            <div class="admin-field">
+              <label for="admin-live-options">Options (2-6, one per line)</label>
+              <textarea id="admin-live-options">Burst packs only (manual top-up, no automatic overage billing)
+Automatic overage above monthly capacity
+Hybrid policy (burst default + capped opt-in overage)</textarea>
+            </div>
+            <div class="admin-field">
+              <label for="admin-live-constraints">Constraints (optional, one per line)</label>
+              <textarea id="admin-live-constraints">No surprise billing: spend caps and usage alerts are mandatory.
+Logo churn must stay <= 2.0% during the measurement window.
+Support SLA attainment must stay >= 95% after rollout.</textarea>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label for="admin-live-competitors">Competitor pricing URLs (optional, one per line)</label>
+            <textarea id="admin-live-competitors" placeholder="https://example.com/pricing">https://stripe.com/billing/pricing
+https://www.chargebee.com/pricing/
+https://www.recurly.com/pricing/</textarea>
+          </div>
+          <div class="admin-field">
+            <label for="admin-live-company-data">Company internal data (recommended, one per line)</label>
+            <textarea id="admin-live-company-data" placeholder="Current logo churn: 1.8%&#10;Support SLA attainment: 96.4%&#10;Near-capacity paid API accounts: 42">Current logo churn: 1.8%
+Support SLA attainment: 96.4%
+Near-capacity paid API accounts: 42
+Expansion MRR baseline (30d): $8,700</textarea>
+          </div>
+          <div class="admin-row">
+            <input id="admin-live-decision-type" type="text" placeholder="Decision type" value="usage_billing_policy"/>
+            <input id="admin-live-owner" type="text" placeholder="Decision owner" value="Revenue ops lead"/>
+            <input id="admin-live-company" type="text" placeholder="Company label" value="decide.fyi"/>
+            <input id="admin-live-company-url" type="url" placeholder="Company website URL" value="https://www.decide.fyi"/>
+            <label class="admin-status" for="admin-live-skip-runtime">
+              <input id="admin-live-skip-runtime" type="checkbox"/>
+              Skip decide runtime evaluation
+            </label>
+            <button class="admin-btn secondary" id="admin-generate-live-case-dry" type="button">Dry run live case</button>
+            <button class="admin-btn" id="admin-generate-live-case" type="button">Generate + save live case</button>
+          </div>
+          <p class="admin-status admin-tools-note" id="admin-live-case-status">
+            Generates a live snapshot via /api/generate-live-case and updates the homepage sample + the live PDF endpoint.
+          </p>
+          <div class="admin-row admin-live-links">
+            <a class="admin-link" id="admin-live-case-pdf-link" href="#" target="_blank" rel="noopener" hidden>Open live PDF</a>
+            <a class="admin-link" id="admin-live-case-proof-link" href="/" target="_blank" rel="noopener">Open homepage sample</a>
+            <a class="admin-link" id="admin-live-case-json-link" href="/api/site-case" target="_blank" rel="noopener">Open /api/site-case</a>
+          </div>
+        </div>
+      </div>
+      <div class="admin-row admin-filter-row" id="admin-filter-row">
+        <button class="admin-btn ghost admin-filter is-active" type="button" data-filter="all">All</button>
+        <button class="admin-btn ghost admin-filter" type="button" data-filter="submitted">Submitted</button>
+        <button class="admin-btn ghost admin-filter" type="button" data-filter="scope_confirmed">Scope confirmed</button>
+        <button class="admin-btn ghost admin-filter" type="button" data-filter="payment_confirmed">Payment confirmed</button>
+        <button class="admin-btn ghost admin-filter" type="button" data-filter="in_execution">In execution</button>
+        <button class="admin-btn ghost admin-filter" type="button" data-filter="needs_attention">Needs attention</button>
+        <button class="admin-btn ghost admin-filter" type="button" data-filter="delivered">Delivered</button>
+        <button class="admin-btn ghost admin-filter" type="button" data-filter="closed">Closed</button>
+      </div>
+      <p class="admin-status admin-tools-note" id="admin-tools-note">
+        Scenario lab decision requests stay local in this browser session and never notify clients.
+      </p>
+      <p class="admin-status" id="admin-status">Connect with admin token to load live decision queue.</p>
+      <p class="admin-status queue-workline" id="admin-workline">Next actions: connect to load queue.</p>
+      <p class="admin-status" id="admin-queue-summary">No queue loaded yet.</p>
+    </section>
+
+    <section class="admin-queue" id="admin-queue"></section>
+  </main>
+
+  <script src="/app-utils.js"></script>
+  <script src="/admin/admin-ui.js"></script>
+</body>
+</html>

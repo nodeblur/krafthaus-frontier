@@ -1,0 +1,21 @@
+node_modules/
+.DS_Store
+npm-debug.log*
+.vercel
+.env*
+.tmp-live/
+.tmp-shots/
+
+# Local render/audit artifacts created during UI verification
+.playwright-mcp/
+/live-*.png
+/local-*.png
+/workspace-audit-*.png
+/workspace-audit-*.json
+/decide-*-audit.png
+/decide-*-snapshot.md
+/krafthaus-*-audit.png
+/krafthaus-*-snapshot.md
+/krafthaus-home-desktop.png
+/krafthaus-home-mobile.png
+/krafthaus-workspace-desktop-*.png

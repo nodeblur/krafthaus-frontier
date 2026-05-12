@@ -1,0 +1,187 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 2914 >>
+stream
+BT /F2 10 Tf 58 750 Td (KRAFTHAUS) Tj ET
+BT /F2 24 Tf 58 726 Td (Decision API Product Suite Research \(2026-02-17\)) Tj ET
+BT /F1 11 Tf 58 692 Td (Research artifact) Tj ET
+BT /F1 11 Tf 58 676 Td (Decision Pack workflow, runtime validation, product candidate matrix, and 30 / 60 / 90 plan.) Tj ET
+BT /F1 11 Tf 58 660 Td (Prepared for Krafthaus launch review.) Tj ET
+BT /F2 15 Tf 58 612 Td (1\) Current decidefyi Surface \(verified\)) Tj ET
+BT /F1 10.5 Tf 58 582 Td (Validation run date: 2026-02-17.) Tj ET
+BT /F1 10.5 Tf 58 556 Td (Observed runtime characteristics:) Tj ET
+BT /F1 10.5 Tf 58 538 Td (- `POST /api/decide` returns deterministic yes/no style payload) Tj ET
+BT /F1 10.5 Tf 72 524 Td (\(`{"c":"yes|no","v":"yes|no","request_id":...}`\).) Tj ET
+BT /F1 10.5 Tf 58 506 Td (- `GET /api/runtime-config` exposes runtime/commercial config and readiness) Tj ET
+BT /F1 10.5 Tf 72 492 Td (flags.) Tj ET
+BT /F1 10.5 Tf 58 474 Td (- `GET /api/metrics` is token-gated for full metrics and returns limited) Tj ET
+BT /F1 10.5 Tf 72 460 Td (payload without token.) Tj ET
+BT /F1 10.5 Tf 58 442 Td (- `GET /api/proof-metrics` and `GET /api/pilot-export` are unauthorized) Tj ET
+BT /F1 10.5 Tf 72 428 Td (without access token.) Tj ET
+BT /F1 10.5 Tf 58 402 Td (Implication:) Tj ET
+BT /F1 10.5 Tf 58 384 Td (- decidefyi is currently strongest as deterministic runtime + policy) Tj ET
+BT /F1 10.5 Tf 72 370 Td (infrastructure.) Tj ET
+BT /F1 10.5 Tf 58 352 Td (- Krafthaus should stay as operator-facing decision operations layer that) Tj ET
+BT /F1 10.5 Tf 72 338 Td (feeds normalized packets into runtime.) Tj ET
+BT /F2 15 Tf 58 300 Td (2\) Category Benchmark Map \(where gap exists\)) Tj ET
+BT /F3 8.5 Tf 58 270 Td (Category | Representative tools | Strength | Gap for our thesis) Tj ET
+BT /F3 8.5 Tf 58 254 Td (--- | --- | --- | ---) Tj ET
+BT /F3 8.5 Tf 58 238 Td (Policy engines | OPA, Cedar, DMN stacks | Rule execution, policy authoring | No) Tj ET
+BT /F3 8.5 Tf 58 224 Td (sentiment-to-decision packaging workflow) Tj ET
+BT /F3 8.5 Tf 58 208 Td (Experimentation | LaunchDarkly, Statsig | Variant testing and exposure analytics | Not) Tj ET
+BT /F3 8.5 Tf 58 194 Td (structured for one-owner deterministic decision packets) Tj ET
+BT /F3 8.5 Tf 58 178 Td (Survey/research | Qualtrics, SurveyMonkey | Feedback collection at scale | Weak) Tj ET
+BT /F3 8.5 Tf 58 164 Td (runtime handoff and deterministic execution) Tj ET
+BT /F3 8.5 Tf 58 148 Td (Support automation | Intercom AI, Zendesk AI | Ticket automation | Narrow to support,) Tj ET
+BT /F3 8.5 Tf 58 134 Td (not general product decision operations) Tj ET
+BT /F3 8.5 Tf 58 118 Td (Risk decisioning | Taktile, Alloy-like stacks | Risk flows and orchestration | Heavier) Tj ET
+BT /F3 8.5 Tf 58 104 Td (integration burden, less low-friction operator loop) Tj ET
+BT /F1 9 Tf 58 36 Td (Krafthaus Decision API Product Suite Research) Tj ET
+BT /F1 9 Tf 510 36 Td (Page 0) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2713 >>
+stream
+BT /F1 10.5 Tf 58 726 Td (Gap to own:) Tj ET
+BT /F1 10.5 Tf 58 708 Td (- **Constrained brief -> ranked evidence -> confidence gate -> deterministic) Tj ET
+BT /F1 10.5 Tf 72 694 Td (runtime call -> outcome calibration.**) Tj ET
+BT /F2 15 Tf 58 656 Td (3\) 15 Product Candidates On Top Of Decision API) Tj ET
+BT /F1 10.5 Tf 58 626 Td (Scoring model:) Tj ET
+BT /F1 10.5 Tf 58 608 Td (- Value impact \(1-5\)) Tj ET
+BT /F1 10.5 Tf 58 590 Td (- Proprietary moat potential \(1-5\)) Tj ET
+BT /F1 10.5 Tf 58 572 Td (- Adoption friction \(1-5, higher is lower friction\)) Tj ET
+BT /F1 10.5 Tf 58 554 Td (- Revenue speed \(1-5\)) Tj ET
+BT /F1 10.5 Tf 58 536 Td (- Total /20) Tj ET
+BT /F3 8.5 Tf 58 510 Td (Candidate | Home | Value | Moat | Friction | Revenue | Total) Tj ET
+BT /F3 8.5 Tf 58 494 Td (--- | --- | ---: | ---: | ---: | ---: | ---:) Tj ET
+BT /F3 8.5 Tf 58 478 Td (Pricing Anchor Pack | Krafthaus | 5 | 4 | 4 | 5 | 18) Tj ET
+BT /F3 8.5 Tf 58 462 Td (Offer Mix Pack | Krafthaus | 5 | 4 | 4 | 5 | 18) Tj ET
+BT /F3 8.5 Tf 58 446 Td (Packaging / Plan Limits Pack | Krafthaus | 5 | 4 | 3 | 4 | 16) Tj ET
+BT /F3 8.5 Tf 58 430 Td (Feature Priority Pack | Krafthaus | 4 | 4 | 4 | 4 | 16) Tj ET
+BT /F3 8.5 Tf 58 414 Td (Onboarding Path Pack | Krafthaus | 4 | 3 | 4 | 4 | 15) Tj ET
+BT /F3 8.5 Tf 58 398 Td (Churn Rescue Pack | Krafthaus | 5 | 3 | 3 | 4 | 15) Tj ET
+BT /F3 8.5 Tf 58 382 Td (Release Go/No-Go Pack | Krafthaus | 4 | 3 | 4 | 3 | 14) Tj ET
+BT /F3 8.5 Tf 58 366 Td (Sales Discount Exception Pack | Krafthaus | 4 | 3 | 3 | 4 | 14) Tj ET
+BT /F3 8.5 Tf 58 350 Td (Support Exception Decision Pack | decidefyi-native | 5 | 4 | 4 | 5 | 18) Tj ET
+BT /F3 8.5 Tf 58 334 Td (Dispute Evidence Bridge | decidefyi-native | 5 | 4 | 3 | 5 | 17) Tj ET
+BT /F3 8.5 Tf 58 318 Td (Policy Drift Radar | decidefyi-native | 4 | 5 | 3 | 4 | 16) Tj ET
+BT /F3 8.5 Tf 58 302 Td (Decision QA Cloud | decidefyi-native | 4 | 5 | 2 | 4 | 15) Tj ET
+BT /F3 8.5 Tf 58 286 Td (Audit Snapshot Export Hub | decidefyi-native | 4 | 3 | 5 | 4 | 16) Tj ET
+BT /F3 8.5 Tf 58 270 Td (MCP Tool Selection Orchestrator | decidefyi-native | 3 | 4 | 2 | 3 | 12) Tj ET
+BT /F3 8.5 Tf 58 254 Td (Decision Benchmark Network | shared later | 5 | 5 | 2 | 4 | 16) Tj ET
+BT /F2 15 Tf 58 218 Td (4\) Shortlist + Wedge) Tj ET
+BT /F1 10.5 Tf 58 188 Td (Top 3 product bets:) Tj ET
+BT /F1 10.5 Tf 58 170 Td (- **Pricing Anchor Pack** \(Krafthaus\)) Tj ET
+BT /F1 10.5 Tf 58 152 Td (- **Offer Mix Pack** \(Krafthaus\)) Tj ET
+BT /F1 10.5 Tf 58 134 Td (- **Feature Priority Pack** \(Krafthaus\)) Tj ET
+BT /F1 10.5 Tf 58 108 Td (Primary wedge for next 90 days:) Tj ET
+BT /F1 9 Tf 58 36 Td (Krafthaus Decision API Product Suite Research) Tj ET
+BT /F1 9 Tf 510 36 Td (Page 1) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2257 >>
+stream
+BT /F1 10.5 Tf 58 726 Td (- **Krafthaus Decision Pack Suite for product and growth teams**, powered by) Tj ET
+BT /F1 10.5 Tf 72 712 Td (decidefyi Decision API runtime.) Tj ET
+BT /F2 15 Tf 58 674 Td (5\) Why This Can Be Proprietary) Tj ET
+BT /F1 10.5 Tf 58 644 Td (- **Outcome-calibrated decision dataset**) Tj ET
+BT /F1 10.5 Tf 58 626 Td (- Not just votes; includes runtime verdict, execution, reversal, and KPI) Tj ET
+BT /F1 10.5 Tf 72 612 Td (outcome.) Tj ET
+BT /F1 10.5 Tf 58 586 Td (- **Operational lock-in via packet contract**) Tj ET
+BT /F1 10.5 Tf 58 568 Td (- Teams standardize on constrained packet schema and weekly calibration loops.) Tj ET
+BT /F1 10.5 Tf 58 542 Td (- **Audit-grade traceability**) Tj ET
+BT /F1 10.5 Tf 58 524 Td (- Every decision can be traced from evidence to deterministic runtime call.) Tj ET
+BT /F1 10.5 Tf 58 498 Td (- **Cross-customer benchmark layer \(later\)**) Tj ET
+BT /F1 10.5 Tf 58 480 Td (- Anonymized benchmark distributions become a structural moat.) Tj ET
+BT /F2 15 Tf 58 442 Td (6\) Build / Defer / Skip) Tj ET
+BT /F1 10.5 Tf 58 412 Td (Build now:) Tj ET
+BT /F1 10.5 Tf 58 394 Td (- Decision Pack Suite \(Pricing, Offer Mix, Feature Priority\)) Tj ET
+BT /F1 10.5 Tf 58 376 Td (- Packet validator + contract enforcement \(in Krafthaus\)) Tj ET
+BT /F1 10.5 Tf 58 358 Td (- Outcome scoring + threshold calibration loop) Tj ET
+BT /F1 10.5 Tf 58 332 Td (Defer:) Tj ET
+BT /F1 10.5 Tf 58 314 Td (- Benchmark network) Tj ET
+BT /F1 10.5 Tf 58 296 Td (- Full QA cloud) Tj ET
+BT /F1 10.5 Tf 58 278 Td (- Broad MCP selection orchestration) Tj ET
+BT /F1 10.5 Tf 58 252 Td (Skip for now:) Tj ET
+BT /F1 10.5 Tf 58 234 Td (- Generic survey tool positioning) Tj ET
+BT /F1 10.5 Tf 58 216 Td (- Generic experimentation platform clone) Tj ET
+BT /F1 10.5 Tf 58 198 Td (- New policy DSL/platform beyond decidefyi runtime scope) Tj ET
+BT /F2 15 Tf 58 160 Td (7\) 30 / 60 / 90 Execution Plan) Tj ET
+BT /F2 12 Tf 58 130 Td (First 30 days) Tj ET
+BT /F1 10.5 Tf 58 112 Td (- Lock packet schema + validation gates by pack type.) Tj ET
+BT /F1 10.5 Tf 58 94 Td (- Ship operator-facing pack creation and packet export flow.) Tj ET
+BT /F1 9 Tf 58 36 Td (Krafthaus Decision API Product Suite Research) Tj ET
+BT /F1 9 Tf 510 36 Td (Page 2) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 1249 >>
+stream
+BT /F1 10.5 Tf 58 726 Td (- Run 2-3 design-partner pilots with one active brief each.) Tj ET
+BT /F2 12 Tf 58 700 Td (By 60 days) Tj ET
+BT /F1 10.5 Tf 58 682 Td (- Add low-friction ingestion \(`CSV`, API endpoint, form-based import\).) Tj ET
+BT /F1 10.5 Tf 58 664 Td (- Add outcome closure workflow and reversal tagging.) Tj ET
+BT /F1 10.5 Tf 58 646 Td (- Add weekly calibration report with threshold recommendations.) Tj ET
+BT /F2 12 Tf 58 620 Td (By 90 days) Tj ET
+BT /F1 10.5 Tf 58 602 Td (- Publish 2 concrete case studies \(scope + date range + measured delta\).) Tj ET
+BT /F1 10.5 Tf 58 584 Td (- Productize pilot pricing and readiness checklist.) Tj ET
+BT /F1 10.5 Tf 58 566 Td (- Start anonymized baseline benchmark collection.) Tj ET
+BT /F2 15 Tf 58 528 Td (8\) Positioning Lock) Tj ET
+BT /F1 10.5 Tf 58 498 Td (- **Krafthaus:** Decision Pack workflow and operator UX.) Tj ET
+BT /F1 10.5 Tf 58 480 Td (- **decidefyi:** Deterministic yes/no runtime and policy infrastructure.) Tj ET
+BT /F1 10.5 Tf 58 462 Td (- **Message:** _"Decision Pack by Krafthaus, powered by decidefyi Decision) Tj ET
+BT /F1 10.5 Tf 72 448 Td (API."_) Tj ET
+BT /F1 9 Tf 58 36 Td (Krafthaus Decision API Product Suite Research) Tj ET
+BT /F1 9 Tf 510 36 Td (Page 3) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000205 00000 n 
+0000000280 00000 n 
+0000000348 00000 n 
+0000003314 00000 n 
+0000003460 00000 n 
+0000006225 00000 n 
+0000006371 00000 n 
+0000008681 00000 n 
+0000008829 00000 n 
+0000010131 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+10279
+%%EOF

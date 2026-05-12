@@ -1,0 +1,21 @@
+{
+  "id": "malformed",
+  "request": {
+    "request_id": "fx-malformed-001",
+    "decision_type": "pricing_anchor",
+    "prompt": "",
+    "context": {
+      "goal": "",
+      "constraints": "not-an-array",
+      "options": [],
+      "inputs": "not-an-object"
+    }
+  },
+  "upstream": {
+    "decision": null
+  },
+  "expect": {
+    "http_status": 400,
+    "status": "failed"
+  }
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Krafthaus research paper: verified decidefyi runtime surface, category benchmark map, product candidate matrix, and the 30 / 60 / 90 plan."/>
+  <meta name="robots" content="index,follow"/>
+  <meta property="og:title" content="Decision API Product Suite Research | Krafthaus"/>
+  <meta property="og:description" content="The research paper behind the Krafthaus product wedge, candidate matrix, and execution plan."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://www.krafthaus.app/research/decision-api-product-suite-research"/>
+  <meta property="og:image" content="https://www.krafthaus.app/social-card.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Krafthaus research paper"/>
+  <meta property="twitter:card" content="summary_large_image"/>
+  <meta property="twitter:title" content="Decision API Product Suite Research | Krafthaus"/>
+  <meta property="twitter:description" content="Verified runtime surface, benchmark map, candidate matrix, and the product wedge behind Krafthaus."/>
+  <meta property="twitter:image" content="https://www.krafthaus.app/social-card.png"/>
+  <meta property="twitter:image:alt" content="Krafthaus research paper"/>
+  <link rel="canonical" href="https://www.krafthaus.app/research/decision-api-product-suite-research"/>
+  <title>Decision API Product Suite Research | Krafthaus</title>
+  <link rel="icon" href="/favicon.png?v=20260316b" type="image/png" sizes="32x32"/>
+  <link rel="shortcut icon" href="/favicon.ico?v=20260316b" type="image/x-icon"/>
+  <link rel="apple-touch-icon" href="/favicon.png?v=20260316b"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/styles.css?v=20260501c"/>
+  <link rel="stylesheet" href="/marketing.css?v=20260501a"/>
+</head>
+<body class="page-marketing page-blog">
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand brand-wordmark" href="/" aria-label="Krafthaus home">
+        <img class="brand-wordmark-icon" src="/favicon.png?v=20260316b" alt="" aria-hidden="true" width="38" height="38"/>
+        <img class="brand-wordmark-image" src="/watermarkslimreal.png?v=20260316h" alt="Krafthaus" width="220" height="55"/>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/pricing">Pricing</a>
+        <a href="/workspace">Workspace</a>
+      </nav>
+      <div class="nav-actions">
+        <a
+          class="launch-capacity-status nav-status-indicator"
+          id="launch-health-indicator"
+          href="/status"
+          data-state="checking"
+          aria-live="polite"
+        >
+          <span class="launch-health-dot" aria-hidden="true"></span>
+          <span data-launch-health-text>All systems operational</span>
+        </a>
+        <a class="button primary" href="/pricing">Buy credits</a>
+      </div>
+    </div>
+    <nav class="container mobile-subnav" aria-label="Section navigation">
+      <a href="/pricing">Pricing</a>
+      <a href="/workspace">Workspace</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section alt">
+      <div class="container">
+        <article class="card card-tier-1 blog-post">
+          <span class="badge">Research paper</span>
+          <h1>Decision API Product Suite Research</h1>
+          <p><strong>Validation run date:</strong> February 17, 2026.</p>
+          <p>
+            This paper answered one product question:
+            <strong>where should Krafthaus win if decidefyi remains the deterministic runtime layer?</strong>
+          </p>
+          <p>
+            The call was clear:
+            <strong>Krafthaus should own the operator-facing decision pack workflow, while decidefyi stays as deterministic runtime and policy infrastructure.</strong>
+          </p>
+
+          <h2>1. Current decidefyi surface (verified)</h2>
+          <p>The runtime validation pass showed a narrow but useful surface:</p>
+          <ul>
+            <li><code>POST /api/decide</code> returns a deterministic yes / no style payload with a request ID.</li>
+            <li><code>GET /api/runtime-config</code> exposes runtime and commercial readiness flags.</li>
+            <li><code>GET /api/metrics</code> is partially exposed, but full metrics stay token-gated.</li>
+            <li><code>GET /api/proof-metrics</code> and <code>GET /api/pilot-export</code> are unauthorized without an access token.</li>
+          </ul>
+          <p>
+            Implication:
+            <strong>decidefyi is strongest as deterministic runtime and policy infrastructure, not as the full operator-facing product.</strong>
+          </p>
+
+          <h2>2. Category benchmark map</h2>
+          <p>We mapped the adjacent categories to see where a real wedge existed.</p>
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Category benchmark map">
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col">Representative tools</th>
+                  <th scope="col">Strength</th>
+                  <th scope="col">Gap for our thesis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Policy engines</td>
+                  <td>OPA, Cedar, DMN stacks</td>
+                  <td>Rule execution and policy authoring</td>
+                  <td>No sentiment-to-decision packaging workflow</td>
+                </tr>
+                <tr>
+                  <td>Experimentation</td>
+                  <td>LaunchDarkly, Statsig</td>
+                  <td>Variant testing and exposure analytics</td>
+                  <td>Not structured for one-owner deterministic decision packets</td>
+                </tr>
+                <tr>
+                  <td>Survey / research</td>
+                  <td>Qualtrics, SurveyMonkey</td>
+                  <td>Feedback collection at scale</td>
+                  <td>Weak runtime handoff and deterministic execution</td>
+                </tr>
+                <tr>
+                  <td>Support automation</td>
+                  <td>Intercom AI, Zendesk AI</td>
+                  <td>Ticket automation</td>
+                  <td>Narrow to support, not general product decision operations</td>
+                </tr>
+                <tr>
+                  <td>Risk decisioning</td>
+                  <td>Taktile, Alloy-like stacks</td>
+                  <td>Risk orchestration and automation</td>
+                  <td>Heavier integration burden, less low-friction operator loop</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The gap to own was the same across all of them:
+            <strong>none of them were built around constrained brief → ranked evidence → confidence gate → deterministic runtime call → outcome calibration.</strong>
+          </p>
+
+          <h2>3. Product candidate matrix</h2>
+          <p>We scored 15 candidate products across value impact, moat potential, adoption friction, and revenue speed.</p>
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Decision API product candidate matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Candidate</th>
+                  <th scope="col">Home</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Moat</th>
+                  <th scope="col">Friction</th>
+                  <th scope="col">Revenue</th>
+                  <th scope="col">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Pricing Anchor Pack</td><td>Krafthaus</td><td>5</td><td>4</td><td>4</td><td>5</td><td>18</td></tr>
+                <tr><td>Offer Mix Pack</td><td>Krafthaus</td><td>5</td><td>4</td><td>4</td><td>5</td><td>18</td></tr>
+                <tr><td>Packaging / Plan Limits Pack</td><td>Krafthaus</td><td>5</td><td>4</td><td>3</td><td>4</td><td>16</td></tr>
+                <tr><td>Feature Priority Pack</td><td>Krafthaus</td><td>4</td><td>4</td><td>4</td><td>4</td><td>16</td></tr>
+                <tr><td>Onboarding Path Pack</td><td>Krafthaus</td><td>4</td><td>3</td><td>4</td><td>4</td><td>15</td></tr>
+                <tr><td>Churn Rescue Pack</td><td>Krafthaus</td><td>5</td><td>3</td><td>3</td><td>4</td><td>15</td></tr>
+                <tr><td>Release Go / No-Go Pack</td><td>Krafthaus</td><td>4</td><td>3</td><td>4</td><td>3</td><td>14</td></tr>
+                <tr><td>Sales Discount Exception Pack</td><td>Krafthaus</td><td>4</td><td>3</td><td>3</td><td>4</td><td>14</td></tr>
+                <tr><td>Support Exception Decision Pack</td><td>decidefyi-native</td><td>5</td><td>4</td><td>4</td><td>5</td><td>18</td></tr>
+                <tr><td>Dispute Evidence Bridge</td><td>decidefyi-native</td><td>5</td><td>4</td><td>3</td><td>5</td><td>17</td></tr>
+                <tr><td>Policy Drift Radar</td><td>decidefyi-native</td><td>4</td><td>5</td><td>3</td><td>4</td><td>16</td></tr>
+                <tr><td>Decision QA Cloud</td><td>decidefyi-native</td><td>4</td><td>5</td><td>2</td><td>4</td><td>15</td></tr>
+                <tr><td>Audit Snapshot Export Hub</td><td>decidefyi-native</td><td>4</td><td>3</td><td>5</td><td>4</td><td>16</td></tr>
+                <tr><td>MCP Tool Selection Orchestrator</td><td>decidefyi-native</td><td>3</td><td>4</td><td>2</td><td>3</td><td>12</td></tr>
+                <tr><td>Decision Benchmark Network</td><td>Shared later</td><td>5</td><td>5</td><td>2</td><td>4</td><td>16</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>4. Shortlist and wedge</h2>
+          <ol>
+            <li><strong>Pricing Anchor Pack</strong> for product and growth teams.</li>
+            <li><strong>Offer Mix Pack</strong> for packaging and monetization choices.</li>
+            <li><strong>Feature Priority Pack</strong> for product-level tradeoff calls.</li>
+          </ol>
+          <p>
+            Primary wedge for the next 90 days:
+            <strong>Krafthaus Decision Pack Suite for product and growth teams, powered by decidefyi Decision API runtime.</strong>
+          </p>
+
+          <h2>5. Why this can become proprietary</h2>
+          <ul>
+            <li><strong>Outcome-calibrated decision dataset:</strong> not just opinions, but verdict, execution, reversal, and KPI outcome.</li>
+            <li><strong>Operational lock-in via packet contract:</strong> teams standardize on one decision packet format and calibration loop.</li>
+            <li><strong>Audit-grade traceability:</strong> every call can be traced from evidence to runtime verdict.</li>
+            <li><strong>Benchmark layer later:</strong> anonymized cross-customer distributions can become a moat once the workflow exists.</li>
+          </ul>
+
+          <h2>6. Build / defer / skip</h2>
+          <h3>Build now</h3>
+          <ul>
+            <li>Decision Pack Suite: Pricing, Offer Mix, and Feature Priority.</li>
+            <li>Packet validator and contract enforcement in Krafthaus.</li>
+            <li>Outcome scoring and threshold calibration loop.</li>
+          </ul>
+
+          <h3>Defer</h3>
+          <ul>
+            <li>Benchmark network.</li>
+            <li>Full QA cloud.</li>
+            <li>Broad MCP selection orchestration.</li>
+          </ul>
+
+          <h3>Skip for now</h3>
+          <ul>
+            <li>Generic survey tool positioning.</li>
+            <li>Generic experimentation platform clone.</li>
+            <li>New policy DSL or platform beyond decidefyi runtime scope.</li>
+          </ul>
+
+          <h2>7. 30 / 60 / 90 execution plan</h2>
+          <h3>First 30 days</h3>
+          <ul>
+            <li>Lock the packet schema and validation gates.</li>
+            <li>Ship the operator-facing pack creation and export flow.</li>
+            <li>Run 2-3 design-partner pilots.</li>
+          </ul>
+
+          <h3>By 60 days</h3>
+          <ul>
+            <li>Add low-friction ingestion via CSV, API endpoint, and forms.</li>
+            <li>Add outcome closure and reversal tagging.</li>
+            <li>Add weekly calibration reporting.</li>
+          </ul>
+
+          <h3>By 90 days</h3>
+          <ul>
+            <li>Publish case studies with real scope and measured deltas.</li>
+            <li>Productize pricing and readiness checks.</li>
+            <li>Start benchmark collection.</li>
+          </ul>
+
+          <h2>8. Positioning lock</h2>
+          <ul>
+            <li><strong>Krafthaus:</strong> decision pack workflow and operator UX.</li>
+            <li><strong>decidefyi:</strong> deterministic yes / no runtime and policy infrastructure.</li>
+            <li><strong>Message:</strong> Decision Pack by Krafthaus, powered by decidefyi Decision API.</li>
+          </ul>
+
+          <div class="blog-post-links">
+            <a class="button ghost" href="/">Back home</a>
+            <a class="button primary" href="/workspace?run=1">Run your decision</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-inline-copy">Krafthaus · Built by <a href="https://signalnio.com/stack" target="_blank" rel="noopener noreferrer">Signalnio</a> · Powered by <a href="https://decide.fyi" target="_blank" rel="noopener noreferrer">Decide.fyi Decision API</a></p>
+      <div class="footer-links">
+        <a data-contact-email href="#email">hello [at] krafthaus.app</a>
+        <a href="https://x.com/krafthaushq" target="_blank" rel="noopener noreferrer">@krafthaushq</a>
+      </div>
+    </div>
+    <div class="container footer-utility-links" aria-label="Footer links">
+      <a href="/status">Status</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </footer>
+
+  <script>
+    (function initResearchNavHealth() {
+      const indicator = document.getElementById("launch-health-indicator");
+      const textNode = indicator?.querySelector("[data-launch-health-text]");
+      if (!indicator || !textNode) return;
+
+      const setState = (state, label) => {
+        indicator.dataset.state = state;
+        textNode.textContent = label;
+      };
+
+      setState("checking", "Checking system status...");
+
+      fetch("/api/health", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error(String(response.status));
+          return response.json().catch(() => null);
+        })
+        .then((payload) => {
+          const healthy = Boolean(payload?.ok && String(payload?.status || "").toLowerCase() === "healthy");
+          if (healthy) {
+            setState("ok", "All systems operational");
+            return;
+          }
+          setState("warn", "Partial service disruption");
+        })
+        .catch(() => {
+          setState("warn", "Status unavailable");
+        });
+    })();
+  </script>
+  <script>
+    (() => {
+      const address = ["hello", "krafthaus.app"].join(String.fromCharCode(64));
+      document.querySelectorAll("[data-contact-email]").forEach((node) => {
+        node.setAttribute("href", `mailto:${address}`);
+        node.textContent = address;
+      });
+    })();
+  </script>
+</body>
+</html>

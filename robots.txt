@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /console/
+Disallow: /admin/
+Disallow: /status/
+
+Sitemap: https://www.krafthaus.app/sitemap.xml

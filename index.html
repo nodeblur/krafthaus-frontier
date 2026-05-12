@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Turn product debate into a decision. Submit one question, compare options, and get one clear call with guardrails, rollback triggers, and audit trace."/>
+  <meta name="robots" content="index,follow"/>
+  <meta name="theme-color" content="#f7f5f0"/>
+  <meta property="og:title" content="Krafthaus - Decision Credits"/>
+  <meta property="og:description" content="Submit one question, compare options, and get one decision brief with guardrails, rollback triggers, and audit trace."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Krafthaus"/>
+  <meta property="og:url" content="https://www.krafthaus.app/"/>
+  <meta property="og:image" content="https://www.krafthaus.app/social-card.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Krafthaus - Signal to Decision to KPI"/>
+  <meta property="twitter:card" content="summary_large_image"/>
+  <meta property="twitter:site" content="@krafthaushq"/>
+  <meta property="twitter:title" content="Krafthaus - Decision Credits"/>
+  <meta property="twitter:description" content="Submit one question, compare options, and get one decision brief with guardrails, rollback triggers, and audit trace."/>
+  <meta property="twitter:image" content="https://www.krafthaus.app/social-card.png"/>
+  <meta property="twitter:image:alt" content="Krafthaus - Decision Credits"/>
+  <link rel="canonical" href="https://www.krafthaus.app/"/>
+  <title>Krafthaus | Decision Memos</title>
+  <script type="application/ld+json" id="schema-org-service">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": "https://www.krafthaus.app/#service",
+      "name": "Krafthaus",
+      "url": "https://www.krafthaus.app/",
+      "image": "https://www.krafthaus.app/social-card.png",
+      "email": "hello\u0040krafthaus.app",
+      "sameAs": [
+        "https://x.com/krafthaushq"
+      ],
+      "description": "Decision briefs for PM and Product Ops owners. Run one scoped question, compare options, and receive one clear call with guardrails, rollback triggers, and audit trace.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Krafthaus"
+      },
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.krafthaus.app/#organization"
+      },
+      "areaServed": "Global",
+      "offers": {
+        "@type": "Offer",
+        "name": "Decision brief credit",
+        "price": "100",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.krafthaus.app/pricing"
+      }
+    }
+  </script>
+  <script type="application/ld+json" id="schema-org-organization">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.krafthaus.app/#organization",
+      "name": "Krafthaus",
+      "url": "https://www.krafthaus.app/",
+      "logo": "https://www.krafthaus.app/favicon.png?v=20260316b",
+      "sameAs": [
+        "https://x.com/krafthaushq"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "hello\u0040krafthaus.app"
+      }
+    }
+  </script>
+  <script type="application/ld+json" id="schema-org-faq">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if we don't have clean options yet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Submit a draft direction. Krafthaus helps shape a usable option set before analysis runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do we receive from a decision?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One decision brief with recommendation, evidence summary, guardrails, rollback triggers, and KPI forecast."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast does a decision run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most decisions unlock exactly 60 minutes after the run starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a credit guarantee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If a decision brief cannot be delivered for the submitted brief, the credit is restored."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we disagree with the recommendation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Teams can review rationale, evidence, and risk checks before execution. Final execution remains your call."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can decisions be confidential?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for standard commercial contexts. Do not submit credentials, payment data, or regulated sensitive data."
+          }
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" href="/favicon.png?v=20260316b" type="image/png" sizes="32x32"/>
+  <link rel="shortcut icon" href="/favicon.ico?v=20260316b" type="image/x-icon"/>
+  <link rel="apple-touch-icon" href="/favicon.png?v=20260316b"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css?v=20260501c"/>
+  <link rel="stylesheet" href="marketing.css?v=20260512b"/>
+  <script>
+    (function initKrafthausClerkBootstrap(win, doc) {
+      var authHintStorageKey = "krafthaus.authHint.v1";
+      var host = String((win.location && win.location.hostname) || "").toLowerCase();
+      var isProdHost = host === "www.krafthaus.app" || host === "krafthaus.app";
+      if (!isProdHost) return;
+
+      try {
+        var rawAuthHint = win.localStorage.getItem(authHintStorageKey);
+        if (rawAuthHint) {
+          var parsedAuthHint = JSON.parse(rawAuthHint);
+          if (parsedAuthHint && typeof parsedAuthHint === "object") {
+            var parsedCredits = Math.round(Number(parsedAuthHint.creditsRemaining));
+            var safeCredits = Number.isFinite(parsedCredits) && parsedCredits >= 0 ? parsedCredits : 0;
+            win.__KRAFTHAUS_AUTH_HINT__ = {
+              signedIn: Boolean(parsedAuthHint.signedIn),
+              userLabel: typeof parsedAuthHint.userLabel === "string" ? parsedAuthHint.userLabel : "",
+              creditsRemaining: safeCredits,
+              hasCredits: safeCredits > 0 || Boolean(parsedAuthHint.hasCredits),
+              clerkUserId: typeof parsedAuthHint.clerkUserId === "string" ? parsedAuthHint.clerkUserId : "",
+              clerkEmail: typeof parsedAuthHint.clerkEmail === "string" ? parsedAuthHint.clerkEmail : ""
+            };
+          }
+        }
+      } catch (error) {
+        void error;
+      }
+
+      if (!win.__KRAFTHAUS_CLERK_PUBLISHABLE_KEY__) {
+        win.__KRAFTHAUS_CLERK_PUBLISHABLE_KEY__ = "pk_live_Y2xlcmsua3JhZnRoYXVzLmFwcCQ";
+      }
+      if (!win.__KRAFTHAUS_CLERK_DOMAIN__) {
+        win.__KRAFTHAUS_CLERK_DOMAIN__ = "krafthaus.app";
+      }
+      if (!win.__KRAFTHAUS_CLERK_FRONTEND_API_URL__) {
+        win.__KRAFTHAUS_CLERK_FRONTEND_API_URL__ = "https://clerk.krafthaus.app";
+      }
+      if (!win.__KRAFTHAUS_CLERK_SIGNIN_URL__) {
+        win.__KRAFTHAUS_CLERK_SIGNIN_URL__ = "https://accounts.krafthaus.app/sign-in";
+      }
+
+      if (!win.__KRAFTHAUS_CLERK_SIGNUP_URL__) {
+        win.__KRAFTHAUS_CLERK_SIGNUP_URL__ = "https://accounts.krafthaus.app/sign-up";
+      }
+    })(window, document);
+  </script>
+  <script src="app-utils.js?v=20260419c" defer></script>
+  <script src="supabase-client.js?v=20260402a" defer></script>
+  <script src="marketing-nav.js?v=20260425a" defer></script>
+  <script src="decision-run-ui.js?v=20260421d" defer></script>
+  <script src="dashboard-ui.js?v=20260512c" defer></script>
+  <script src="proof-ui.js?v=20260416b" defer></script>
+  <script src="workflow-ui.js?v=20260402a" defer></script>
+  <script src="packet-schema-ui.js?v=20260402a" defer></script>
+  <script src="app.js?v=20260421c" defer></script>
+</head>
+<body class="page-marketing">
+  <script>
+    (function bootstrapKrafthausShell(doc, win) {
+      if (!doc.body) return;
+      var path = String((win.location && win.location.pathname) || "/").replace(/\/+$/, "") || "/";
+      var workspacePath = "/workspace";
+      if (path === "/pilot" || path === "/dashboard") {
+        try {
+          var legacyUrl = new URL(win.location.href);
+          legacyUrl.pathname = workspacePath;
+          if (path === "/pilot" && legacyUrl.searchParams.get("run") !== "1") {
+            legacyUrl.searchParams.set("run", "1");
+          }
+          win.history.replaceState(win.history.state || {}, "", legacyUrl.pathname + legacyUrl.search + legacyUrl.hash);
+          path = workspacePath;
+        } catch (error) {
+          void error;
+        }
+      }
+      var routeClassMap = {
+        "/pricing": "route-view-pricing",
+        "/workspace": "route-view-dashboard"
+      };
+      var routeClass = routeClassMap[path];
+      if (routeClass) {
+        doc.body.classList.add(routeClass);
+      }
+      if (path === workspacePath) {
+        doc.body.dataset.dashboardReady = "0";
+      }
+    })(document, window);
+  </script>
+  <a class="skip-link" href="#top">Skip to main content</a>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand brand-wordmark" href="/" aria-label="Krafthaus home">
+        <img class="brand-wordmark-icon" src="/favicon.png?v=20260316b" alt="" aria-hidden="true" width="38" height="38"/>
+        <img class="brand-wordmark-image" src="/watermarkslimreal-alpha.png?v=20260417b" alt="Krafthaus" width="220" height="55"/>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/solana/demo">Demo</a>
+        <a href="/pricing">Pricing</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-signin-link" href="/workspace" data-auth-intent="signin" data-auth-nav-link="true" onclick="return window.KrafthausAuthUi ? window.KrafthausAuthUi.handleInlineSignIn(event) : true;">Sign in</a>
+      </div>
+    </div>
+    <nav class="container mobile-subnav" aria-label="Section navigation">
+      <a href="/solana/demo">Demo</a>
+      <a href="/pricing">Pricing</a>
+    </nav>
+  </header>
+  <script>
+    (function applyKrafthausAuthHint(doc, win) {
+      var hint = win.__KRAFTHAUS_AUTH_HINT__;
+      function asString(value) {
+        return typeof value === "string" ? value.trim() : "";
+      }
+      function normalizePath() {
+        return asString((win.location && win.location.pathname) || "/").replace(/\/+$/, "") || "/";
+      }
+      function safeCredits(value) {
+        var credits = Math.round(Number(value));
+        return Number.isFinite(credits) && credits >= 0 ? credits : 0;
+      }
+      function configureLink(id, config) {
+        var el = doc.getElementById(id);
+        if (!el) return;
+        if (config.label) el.textContent = config.label;
+        if (config.href) el.setAttribute("href", config.href);
+        if (config.intent) {
+          el.dataset.dynamicIntent = config.intent;
+        } else {
+          el.removeAttribute("data-dynamic-intent");
+        }
+        if (config.trackId) {
+          el.setAttribute("data-track-id", config.trackId);
+        }
+        if (config.targetBlank) {
+          el.setAttribute("target", "_blank");
+          el.setAttribute("rel", "noopener");
+        } else {
+          el.removeAttribute("target");
+          el.removeAttribute("rel");
+        }
+        if (config.returnUrl) {
+          el.dataset.authReturnUrl = config.returnUrl;
+        } else {
+          delete el.dataset.authReturnUrl;
+        }
+        if (config.order) {
+          el.style.order = String(config.order);
+        } else {
+          el.style.removeProperty("order");
+        }
+        if (config.variant === "primary") {
+          el.classList.remove("ghost");
+          el.classList.add("primary");
+        } else if (config.variant === "ghost") {
+          el.classList.remove("primary");
+          el.classList.add("ghost");
+        }
+      }
+      function applyMarketingCtas() {
+        if (!hint || !hint.signedIn) return;
+        var hasCredits = safeCredits(hint.creditsRemaining) > 0 || Boolean(hint.hasCredits);
+        if (hasCredits) {
+          configureLink("hero-primary-cta", { label: "Run a decision", href: "/workspace?run=1", intent: "run", trackId: "hero_run_decision", variant: "primary", order: 2 });
+          configureLink("hero-secondary-cta", { label: "Buy credits", href: "/pricing", intent: "buy", trackId: "hero_buy_credits", variant: "ghost", order: 1 });
+          configureLink("final-primary-cta", { label: "Run a decision", href: "/workspace?run=1", intent: "run", trackId: "final_run_decision", variant: "primary", order: 2 });
+          configureLink("final-secondary-cta", { label: "Buy credits", href: "/pricing", intent: "buy", trackId: "final_buy_credits", variant: "ghost", order: 1 });
+          configureLink("mobile-primary-cta", { label: "Run a decision", href: "/workspace?run=1", intent: "run", trackId: "mobile_run_decision", variant: "primary", order: 2 });
+          configureLink("mobile-secondary-cta", { label: "Buy credits", href: "/pricing", intent: "buy", trackId: "mobile_buy_credits", variant: "ghost", order: 1 });
+          return;
+        }
+        configureLink("hero-primary-cta", { label: "Buy credits", href: "/pricing", intent: "buy", trackId: "hero_buy_credits", variant: "primary" });
+        configureLink("hero-secondary-cta", { label: "Open workspace", href: "/workspace", intent: "link", trackId: "hero_open_workspace", variant: "ghost" });
+        configureLink("final-primary-cta", { label: "Buy credits", href: "/pricing", intent: "buy", trackId: "final_buy_credits", variant: "primary" });
+        configureLink("final-secondary-cta", { label: "Open workspace", href: "/workspace", intent: "link", trackId: "final_open_workspace", variant: "ghost" });
+        configureLink("mobile-primary-cta", { label: "Buy credits", href: "/pricing", intent: "buy", trackId: "mobile_buy_credits", variant: "primary" });
+        configureLink("mobile-secondary-cta", { label: "Open workspace", href: "/workspace", intent: "link", trackId: "mobile_open_workspace", variant: "ghost" });
+      }
+      function applyPricingBanner() {
+        if (normalizePath() !== "/pricing") return;
+        var banner = doc.getElementById("pricing-credits-banner");
+        var copy = doc.getElementById("pricing-banner-balance-copy");
+        var cta = doc.getElementById("pricing-banner-run-cta");
+        if (!banner || !copy || !cta) return;
+        banner.hidden = false;
+        banner.classList.remove("is-info-only");
+        cta.hidden = false;
+        if (!hint || !hint.signedIn) {
+          copy.textContent = "Sign in to choose a credit pack and add it to your workspace.";
+          configureLink("pricing-banner-run-cta", {
+            label: "Sign in to buy",
+            href: "/workspace",
+            intent: "signin",
+            returnUrl: "https://www.krafthaus.app/pricing",
+            trackId: "pricing_banner_run_decision",
+            variant: "primary"
+          });
+          return;
+        }
+        var credits = safeCredits(hint.creditsRemaining);
+        if (credits > 0 || hint.hasCredits) {
+          copy.textContent =
+            credits > 0
+              ? "You have " + credits + " credits available. Run your next decision today."
+              : "Checking your current credit balance…";
+          configureLink("pricing-banner-run-cta", {
+            label: "Run a decision",
+            href: "/workspace?run=1",
+            intent: "run",
+            trackId: "pricing_banner_run_decision",
+            variant: "primary"
+          });
+          return;
+        }
+        copy.textContent = "You're signed in. Add credits to run a decision.";
+        configureLink("pricing-banner-run-cta", {
+          label: "Add credits",
+          href: "/pricing",
+          intent: "buy",
+          trackId: "pricing_banner_run_decision",
+          variant: "primary"
+        });
+      }
+      function applyWorkspaceLoading() {
+        if (normalizePath() !== "/workspace" || !hint || !hint.signedIn) return;
+        var section = doc.getElementById("dashboard");
+        var card = section ? section.querySelector(".dashboard-card") : null;
+        var authRow = card ? card.querySelector(".dashboard-auth-row") : null;
+        var summaryRow = doc.getElementById("dashboard-summary-row");
+        var actionsRow = card ? card.querySelector(".dashboard-actions-row") : null;
+        var decisions = doc.getElementById("dashboard-decisions");
+        var note = doc.getElementById("dashboard-note");
+        var unlock = doc.querySelector(".dashboard-unlock-grid");
+        var authStatus = doc.getElementById("dashboard-auth-status");
+        var authAction = doc.getElementById("dashboard-auth-action");
+        var authBuy = doc.getElementById("dashboard-auth-buy");
+        var authProfile = doc.getElementById("dashboard-profile-link");
+        var summaryCredits = doc.getElementById("dashboard-summary-credits");
+        var summaryCount = doc.getElementById("dashboard-summary-count");
+        var summaryStatus = doc.getElementById("dashboard-summary-status");
+        var previewContext = doc.getElementById("dashboard-preview-context");
+        var credits = safeCredits(hint.creditsRemaining);
+        if (!section || !card || !authRow || !summaryRow || !decisions || !authAction) return;
+        section.classList.remove("is-auth-only");
+        card.classList.remove("is-auth-only");
+        authRow.hidden = false;
+        summaryRow.hidden = false;
+        if (actionsRow) actionsRow.hidden = true;
+        if (note) {
+          note.hidden = true;
+          note.textContent = "";
+        }
+        if (unlock) unlock.hidden = true;
+        if (authStatus) authStatus.textContent = hint.userLabel ? "Signed in as " + hint.userLabel : "Signed in";
+        authAction.hidden = false;
+        authAction.textContent = "Sign out";
+        authAction.classList.remove("primary");
+        authAction.classList.add("ghost");
+        if (authBuy) {
+          authBuy.hidden = false;
+          authBuy.setAttribute("href", "/pricing");
+          authBuy.classList.remove("primary", "ghost");
+          authBuy.classList.add(credits > 0 || hint.hasCredits ? "ghost" : "primary");
+        }
+        if (authProfile) authProfile.hidden = false;
+        if (summaryCredits) {
+          summaryCredits.textContent = credits > 0 ? String(credits) : hint.hasCredits ? "..." : "--";
+        }
+        if (summaryCount) summaryCount.textContent = "--";
+        if (summaryStatus) summaryStatus.textContent = "Loading...";
+        decisions.innerHTML = '<article class="dashboard-history-empty is-loading"><strong>Loading your workspace...</strong></article>';
+        if (previewContext) previewContext.textContent = "Loading live workspace data.";
+        if (doc.body) doc.body.dataset.dashboardReady = "1";
+      }
+      if (hint && hint.signedIn) {
+        var ariaLabel = hint.userLabel ? "Workspace for " + hint.userLabel : "Workspace";
+        var links = doc.querySelectorAll("[data-auth-nav-link='true']");
+        for (var index = 0; index < links.length; index += 1) {
+          links[index].textContent = "Workspace";
+          links[index].setAttribute("href", "/workspace");
+          links[index].setAttribute("aria-label", ariaLabel);
+        }
+      }
+      win.__KRAFTHAUS_APPLY_AUTH_HINT_UI__ = function applyAuthHintUi() {
+        applyMarketingCtas();
+        applyPricingBanner();
+        applyWorkspaceLoading();
+      };
+      win.__KRAFTHAUS_APPLY_AUTH_HINT_UI__();
+    })(document, window);
+  </script>
+
+  <main id="top" tabindex="-1">
+    <section id="hero" class="hero hero-centered">
+      <div class="container hero-shell">
+        <div class="hero-copy" data-reveal>
+          <h1 id="hero-headline"><span class="hero-headline-line">One KPI. One owner.</span><br><span class="hero-headline-line">One written call.</span></h1>
+          <p id="hero-subhead">
+            Bring a pricing, onboarding, or growth decision. Krafthaus compares options and returns the memo that names the winner, why it wins, and what to do next.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" id="hero-primary-cta" href="/api/memo-pdf?live=1" target="_blank" rel="noopener" data-dynamic-intent="sample" data-track-id="hero_open_sample_brief">See sample brief</a>
+            <a class="button ghost" id="hero-secondary-cta" href="/pricing" data-dynamic-intent="link" data-track-id="hero_open_pricing">Pricing</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel hero-decision-engine-panel packet-panel card-tier-1" data-reveal style="--delay: 120ms" aria-label="Animated decision packet example">
+          <div class="hero-panel-top hero-panel-top--simple">
+            <span class="hero-panel-label">Decision packet engine</span>
+            <a class="packet-panel-link" id="hero-sample-pdf-link" href="/api/memo-pdf?live=1" target="_blank" rel="noopener" data-track-id="hero_open_sample_pdf">Open memo PDF</a>
+          </div>
+          <div class="hero-engine" aria-label="Krafthaus turns a decision question into a ranked memo packet">
+            <div class="hero-engine-main">
+              <div class="hero-engine-column hero-engine-column--input">
+                <span class="hero-engine-kicker">Input</span>
+                <p class="hero-engine-note">One question, one metric, one guardrail.</p>
+                <div class="hero-engine-chip-stack">
+                  <div class="hero-engine-chip hero-engine-chip--call">
+                    <span>Question</span>
+                    <strong>Which usage policy should we ship?</strong>
+                  </div>
+                  <div class="hero-engine-chip hero-engine-chip--kpi">
+                    <span>KPI</span>
+                    <strong>Expansion MRR</strong>
+                  </div>
+                  <div class="hero-engine-chip hero-engine-chip--guardrail">
+                    <span>Guardrail</span>
+                    <strong>No surprise billing</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-engine-column hero-engine-column--packet">
+                <span class="hero-engine-kicker">Packet</span>
+                <p class="hero-engine-note">Krafthaus confirms the option set before anything runs.</p>
+                <div class="hero-engine-packet">
+                  <div class="hero-engine-packet-head">
+                    <strong>Review packet</strong>
+                    <span>60 min ETA</span>
+                  </div>
+                  <div class="hero-engine-options" aria-label="Confirmed options">
+                    <div class="hero-engine-option">
+                      <span>01</span>
+                      <strong>Pure pay-as-you-go</strong>
+                    </div>
+                    <div class="hero-engine-option">
+                      <span>02</span>
+                      <strong>Prepaid burst packs</strong>
+                    </div>
+                    <div class="hero-engine-option">
+                      <span>03</span>
+                      <strong>Included volume + capped overage</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-engine-column hero-engine-column--memo">
+                <span class="hero-engine-kicker">Output</span>
+                <p class="hero-engine-note">Winner, rationale, and audit trace.</p>
+                <div class="hero-engine-memo">
+                  <div class="hero-engine-memo-brand">
+                    <img src="/favicon.png?v=20260316b" alt="" aria-hidden="true"/>
+                    <strong>Memo ready</strong>
+                    <span>READY</span>
+                  </div>
+                  <div class="hero-engine-memo-call is-winning">
+                    <span>Winner</span>
+                    <strong>Ship hybrid usage policy.</strong>
+                  </div>
+                  <div class="hero-engine-memo-grid">
+                    <div>
+                      <span>Decision edge</span>
+                      <strong>+18 pts</strong>
+                    </div>
+                    <div>
+                      <span>Audit trace</span>
+                      <strong>Attached</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-proof-chip-row" aria-label="Decision memo attributes">
+            <span>Options ranked with rationale</span>
+            <span>Credit restored if undeliverable</span>
+            <span>Memo + audit trace, not a slide deck</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <script>
+      if (window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__) window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__();
+    </script>
+
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <h2>How it works</h2>
+            <p>Start with a live decision, add whatever evidence you have, and review the drafted packet before Krafthaus runs it.</p>
+          </div>
+        </div>
+        <div class="workflow-grid">
+          <article class="flow-step workflow-step-card" data-step="1" data-step-label="Ask the question" data-reveal style="--delay: 70ms">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h4>Ask the question</h4>
+            <p class="microcopy">Frame the decision and the outcome you care about. Add any supporting context in any format.</p>
+            <span class="workflow-step-time">Submit in 5 minutes</span>
+          </article>
+          <article class="flow-step workflow-step-card" data-step="2" data-step-label="Run the decision" data-reveal style="--delay: 120ms">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h4>Run the decision</h4>
+            <p class="microcopy">We structure your input and evaluate options using our decision logic, research, and guardrails.</p>
+            <span class="workflow-step-time">Preview before run</span>
+          </article>
+          <article class="flow-step workflow-step-card" data-step="3" data-step-label="Get your memo" data-reveal style="--delay: 170ms">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h4>Get your memo</h4>
+            <p class="microcopy">A single winner is named. You get why it wins, what to do next, and a full audit.</p>
+            <span class="workflow-step-time">Ready in 60 minutes</span>
+          </article>
+        </div>
+        <div class="workflow-motion-rail" data-reveal style="--delay: 220ms" aria-label="Decision progress states">
+          <span>Ask</span>
+          <span>Review</span>
+          <span>Run live</span>
+          <span>Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="product" class="section home-value-section">
+      <div class="container">
+        <div class="home-value-grid">
+          <article class="home-value-card home-value-card--audience" data-reveal style="--delay: 70ms">
+            <h2>Who this is for</h2>
+            <ul class="yc-list yc-list--plain support-fit-list home-value-list">
+              <li>Founders making product or pricing decisions</li>
+              <li>PMs deciding what to ship next</li>
+              <li>Teams stuck in back-and-forth debates</li>
+            </ul>
+          </article>
+          <article class="home-value-card home-value-card--outcome" data-reveal style="--delay: 120ms">
+            <h2 id="product-recommendation-heading">What you get</h2>
+            <ul class="yc-list yc-list--plain support-fit-list home-value-list">
+              <li>A clear decision, not another ambiguous recommendation</li>
+              <li>A full research audit and why it wins over other options</li>
+              <li>A memo teams can pass around without another meeting</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="operator-proof" class="section operator-proof-section">
+      <div class="container">
+        <div class="operator-proof-header" data-reveal>
+          <blockquote>
+            “We had the answer before the meeting even started.”
+          </blockquote>
+          <p class="operator-proof-attribution">A Krafthaus user saving time</p>
+        </div>
+        <div class="operator-proof-stats" data-reveal style="--delay: 80ms">
+          <article>
+            <strong>23</strong>
+            <p>Decisions ran in <strong>March 2026</strong></p>
+          </article>
+          <article>
+            <strong>31</strong>
+            <p>Decisions ran in <strong>April 2026</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="go-deeper" class="section home-proof-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <h2>Go deeper</h2>
+            <p>Public proof assets for the stack: the Solana execution-gate demo, the pricing write-up, and the Krafthaus thesis.</p>
+          </div>
+        </div>
+        <div class="home-proof-grid">
+          <a class="home-proof-card" href="https://x.com/krafthaushq" target="_blank" rel="noopener noreferrer" data-reveal style="--delay: 70ms">
+            <span class="badge home-proof-card-label">Article</span>
+            <span class="home-proof-card-cta">Open X article <span aria-hidden="true">&nearr;</span></span>
+            <h3>Krafthaus pricing decision</h3>
+            <p class="microcopy">How Krafthaus used Krafthaus to decide Krafthaus' pricing model.</p>
+          </a>
+
+          <a class="home-proof-card" href="/decision-packets.pdf" data-reveal style="--delay: 120ms">
+            <span class="badge home-proof-card-label">Thesis</span>
+            <span class="home-proof-card-cta">Download PDF <span aria-hidden="true">&darr;</span></span>
+            <h3>Krafthaus thesis</h3>
+            <p class="microcopy">Design-science paper on decision packets, auditability, and closure.</p>
+          </a>
+
+          <a class="home-proof-card" href="/solana/demo" data-reveal style="--delay: 50ms">
+            <span class="badge home-proof-card-label">Demo</span>
+            <span class="home-proof-card-cta">Run gate <span aria-hidden="true">&rarr;</span></span>
+            <h3>Solana execution gate</h3>
+            <p class="microcopy">Generate a deterministic packet and optionally anchor its hash on devnet.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="final-cta" class="section final-cta-section">
+      <div class="container">
+        <div class="final-cta-panel" data-reveal>
+          <h2><span>Run your next</span><br/><span>decision <span class="final-cta-today">today.</span></span></h2>
+          <p>Start with one real decision. Review the packet before the run.<br/>Get the winner, why it wins, and what to do next.</p>
+          <div class="support-proof-cta final-cta-actions">
+            <a class="button primary" id="final-primary-cta" href="/api/memo-pdf?live=1" target="_blank" rel="noopener" data-dynamic-intent="sample" data-track-id="final_open_sample_brief">See sample brief</a>
+            <a class="button ghost" id="final-secondary-cta" href="/pricing" data-dynamic-intent="link" data-track-id="final_open_pricing">Pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="pricing-route-detail">
+          <div class="section-header" data-reveal>
+            <div>
+              <h2>Pay per decision</h2>
+              <p>Buy credits only when there is a real decision to make. Build the packet, confirm the run, and unlock the decision 60 minutes after the run starts.</p>
+            </div>
+          </div>
+          <div class="pricing-credit-flow" data-reveal style="--delay: 60ms" aria-label="Credit purchase flow">
+            <div class="pricing-credit-flow-node">
+              <span>Credit</span>
+              <strong>Buy once</strong>
+            </div>
+            <div class="pricing-credit-flow-line" aria-hidden="true"></div>
+            <div class="pricing-credit-flow-node">
+              <span>Packet</span>
+              <strong>Confirm the run</strong>
+            </div>
+            <div class="pricing-credit-flow-line" aria-hidden="true"></div>
+            <div class="pricing-credit-flow-node pricing-credit-flow-node--ready">
+              <span>Output</span>
+              <strong>Memo ready in 60 min</strong>
+            </div>
+          </div>
+          <div class="pricing-grid">
+            <article class="card card-tier-1 pricing-card is-featured" data-reveal style="--delay: 70ms">
+              <h3>1 decision credit</h3>
+              <p class="pricing-price">$100 <span>/ brief</span></p>
+              <p class="microcopy pricing-tier-note pricing-tier-note--featured"><strong>Best for your first real decision.</strong></p>
+              <ul class="feature-list pricing-points">
+                <li><span class="feature-dot" aria-hidden="true"></span>Run one decision brief</li>
+                <li><span class="feature-dot" aria-hidden="true"></span>1 decision question</li>
+                <li><span class="feature-dot" aria-hidden="true"></span>Options evaluated with rationale</li>
+                <li><span class="feature-dot" aria-hidden="true"></span>Decision memo + audit trace</li>
+              </ul>
+              <a
+                class="button primary pack-cta"
+                href="https://buy.stripe.com/4gMfZgauL14089g6C6bsc03"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-credit-checkout="one"
+                data-track-id="pricing_buy_credit_one"
+              >Buy 1 credit</a>
+            </article>
+
+            <article class="card card-tier-2 pricing-card" data-reveal style="--delay: 140ms">
+              <h3>5 decision credits</h3>
+              <p class="pricing-price">$90 <span>/ brief</span></p>
+              <p class="microcopy pricing-tier-note">5-decision bundle billed at $450 total.</p>
+              <p class="pricing-savings">Save $50 vs single credits</p>
+              <ul class="feature-list pricing-points">
+                <li><span class="feature-dot" aria-hidden="true"></span>Run 5 decision briefs</li>
+                <li><span class="feature-dot" aria-hidden="true"></span>Redeem anytime</li>
+              </ul>
+              <a
+                class="button ghost pack-cta"
+                href="https://buy.stripe.com/dRm4gy7izdQM75c6C6bsc06"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-credit-checkout="five"
+                data-track-id="pricing_buy_credit_five"
+              >Buy 5 credits</a>
+            </article>
+
+            <article class="card card-tier-2 pricing-card" data-reveal style="--delay: 210ms">
+              <h3>10 decision credits</h3>
+              <p class="pricing-price">$85 <span>/ brief</span></p>
+              <p class="microcopy pricing-tier-note">10-decision bundle billed at $850 total.</p>
+              <p class="pricing-savings">Save $150 vs single credits</p>
+              <ul class="feature-list pricing-points">
+                <li><span class="feature-dot" aria-hidden="true"></span>Run 10 decision briefs</li>
+                <li><span class="feature-dot" aria-hidden="true"></span>Best for teams running frequent decisions</li>
+              </ul>
+              <a
+                class="button ghost pack-cta"
+                href="https://buy.stripe.com/14AeVceL16ok2OW3pUbsc07"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-credit-checkout="ten"
+                data-track-id="pricing_buy_credit_ten"
+              >Buy 10 credits</a>
+            </article>
+          </div>
+          <div class="pricing-credits-banner" id="pricing-credits-banner" hidden>
+            <p id="pricing-banner-balance-copy">Sign in to see your credit balance or add credits.</p>
+            <a class="button primary" id="pricing-banner-run-cta" href="/pricing" data-track-id="pricing_banner_run_decision">Add credits</a>
+          </div>
+          <div class="pricing-notes" data-reveal style="--delay: 240ms">
+            <div>
+              <span>Step 1</span>
+              <strong>Credits land in workspace</strong>
+            </div>
+            <div>
+              <span>Step 2</span>
+              <strong>Draft decision packet</strong>
+            </div>
+            <div>
+              <span>Step 3</span>
+              <strong>Confirm packet + run</strong>
+            </div>
+            <div>
+              <span>Step 4</span>
+              <strong>Memo arrives with winner + next steps</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      if (window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__) window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__();
+    </script>
+
+    <section id="dashboard" class="section alt is-auth-only">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <h2>Workspace</h2>
+            <p>Track credits, packet review, live runs, and delivered memos in one place.</p>
+          </div>
+        </div>
+        <article class="card card-tier-1 dashboard-card is-auth-only" data-reveal style="--delay: 60ms" aria-label="User workspace">
+          <div class="dashboard-auth-row" hidden>
+            <p class="dashboard-auth-status" id="dashboard-auth-status">Sign in to access your decisions and credit balance.</p>
+            <div class="dashboard-auth-actions">
+              <a class="button primary dashboard-buy-button" href="/pricing" data-track-id="dashboard_buy_credits_topbar" id="dashboard-auth-buy" hidden>Buy credits</a>
+              <button class="button ghost dashboard-profile-button" type="button" id="dashboard-profile-link" data-track-id="dashboard_open_profile" hidden>Edit profile</button>
+              <button class="button primary dashboard-auth-button" type="button" id="dashboard-auth-action" onclick="return window.KrafthausAuthUi ? window.KrafthausAuthUi.handleInlineSignIn(event) : true;">Sign in</button>
+            </div>
+          </div>
+          <div class="dashboard-identity" id="dashboard-identity" hidden>
+            <div class="dashboard-identity-copy">
+              <span>Workspace user ID</span>
+              <code id="dashboard-user-id">--</code>
+            </div>
+            <div class="dashboard-identity-copy">
+              <span>Workspace email</span>
+              <strong id="dashboard-user-email">--</strong>
+            </div>
+            <button class="button ghost dashboard-copy-id-button" type="button" id="dashboard-copy-user-id" hidden>Copy user ID</button>
+          </div>
+          <div class="dashboard-summary-row" id="dashboard-summary-row" hidden>
+            <article>
+              <span>Credits remaining</span>
+              <strong id="dashboard-summary-credits">Locked</strong>
+            </article>
+            <article>
+              <span>Decisions this month</span>
+              <strong id="dashboard-summary-count">2 sample entries</strong>
+            </article>
+            <article>
+              <span>Latest status</span>
+              <strong id="dashboard-summary-status">Sample status: ready</strong>
+            </article>
+          </div>
+          <div class="dashboard-actions-row" hidden>
+            <a class="button primary dashboard-run-button" href="/workspace?run=1" data-track-id="dashboard_run_decision" id="dashboard-run-decision">Run a decision</a>
+            <a class="button ghost dashboard-buy-button" href="/pricing" data-track-id="dashboard_buy_credits" id="dashboard-buy-credits">Buy credits</a>
+          </div>
+          <div class="dashboard-payment-banner" id="dashboard-payment-banner" hidden>
+            <strong>Payment complete.</strong>
+            <span>Your workspace is refreshing. If credits do not update right away, refresh once or email <span data-contact-email-text>hello [at] krafthaus.app</span>.</span>
+          </div>
+          <div class="dashboard-history-grid" id="dashboard-decisions">
+            <div class="dashboard-auth-only-shell">
+              <div id="dashboard-clerk-signin" class="dashboard-clerk-signin"></div>
+            </div>
+          </div>
+          <p class="microcopy dashboard-note" id="dashboard-note" hidden>Sign in to unlock your workspace history, credit balance, and memo access.</p>
+        </article>
+        <article class="card card-tier-3 dashboard-unlock-grid" data-reveal style="--delay: 150ms" aria-label="Workspace features unlocked after sign-in" hidden>
+          <h3>What unlocks after sign-in</h3>
+          <div class="dashboard-unlock-items">
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+              <span>Run decisions</span>
+              <strong>Start a new analysis from your workspace</strong>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 16h12M7 4h10v16H7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Credit balance</span>
+              <strong>See remaining credits before each run</strong>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h6M5 3h14v18H5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Memo history</span>
+              <strong>Open past decision memos and outcomes</strong>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5h14v14H5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+              <span>Latest status</span>
+              <strong>Track live state from submission to memo delivery</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <script>
+      if (window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__) window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__();
+    </script>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <h2>FAQ before you run</h2>
+            <p>Short answers to the key questions before you run a decision.</p>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" data-faq-item="options-not-ready" data-reveal style="--delay: 70ms">
+            <summary>What if we don't have clean options yet?</summary>
+            <p>Submit a draft direction. Krafthaus will help shape a usable option set before analysis runs.</p>
+          </details>
+          <details class="faq-item" data-faq-item="what-delivered" data-reveal style="--delay: 150ms">
+            <summary>What is in the memo?</summary>
+            <p>One clear recommendation, expected impact, guardrails, rollback triggers, and audit trace.</p>
+          </details>
+          <details class="faq-item" data-faq-item="turnaround" data-reveal style="--delay: 190ms">
+            <summary>How fast does a decision run?</summary>
+            <p>Most decisions unlock exactly 60 minutes after the run starts.</p>
+          </details>
+          <details class="faq-item" data-faq-item="credit-guarantee" data-reveal style="--delay: 230ms">
+            <summary>Is there a credit guarantee?</summary>
+            <p>If a decision memo cannot be delivered for the submitted request, the credit is restored.</p>
+          </details>
+          <details class="faq-item" data-faq-item="disagree-with-call" data-reveal style="--delay: 390ms">
+            <summary>What if we disagree with the recommendation?</summary>
+            <p>The memo includes rationale, confidence spread, and constraint checks so teams can review quickly. Final execution remains your team's call.</p>
+          </details>
+          <details class="faq-item" data-faq-item="confidentiality" data-reveal style="--delay: 430ms">
+            <summary>Can we submit confidential decisions?</summary>
+            <p>Yes for normal commercial decision context. Do not submit credentials, payment data, or regulated sensitive data in decision text.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="decision-run" class="section alt">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <h2>Run a decision</h2>
+            <p>Start with the call, one KPI, and one guardrail. Review the packet before anything runs.</p>
+          </div>
+        </div>
+        <article class="card decision-locked-state" id="decision-locked-state" hidden>
+          <h3 id="decision-locked-heading">See how a decision run works</h3>
+          <p class="microcopy" id="decision-locked-copy">Open the sample memo first, then buy credits when you have a live decision to run.</p>
+          <div class="deliverable-actions">
+            <a class="button ghost" href="/api/memo-pdf?live=1" target="_blank" rel="noopener" id="decision-locked-signin" data-dynamic-intent="sample" data-track-id="decision_locked_open_sample_brief">See sample brief</a>
+            <a class="button primary" href="/pricing" id="decision-locked-buy" data-dynamic-intent="link" data-track-id="decision_locked_open_pricing">Pricing</a>
+          </div>
+        </article>
+        <div class="decision-grid" id="decision-grid">
+          <article class="card decision-intake-card--premium" id="decision-intake-card" data-reveal>
+            <div class="decision-intake-layout" id="decision-intake-layout">
+              <aside class="decision-intake-rail" aria-label="Decision intake overview">
+                <div class="decision-intake-rail-head">
+                  <span class="badge">Packet draft</span>
+                  <h3>Start the packet</h3>
+                  <p class="microcopy">Pricing calls, ship calls, and stuck team debates all start the same way: state the call, KPI, and guardrail.</p>
+                </div>
+
+                <ol class="decision-intake-flow">
+                  <li>
+                    <span>01</span>
+                    <div>
+                      <strong>State the call</strong>
+                      <p class="microcopy">One call, one KPI, one hard line.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>02</span>
+                    <div>
+                      <strong>Preview the packet</strong>
+                      <p class="microcopy">Check the packet before anything runs.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span>03</span>
+                    <div>
+                      <strong>Confirm the run</strong>
+                      <p class="microcopy">1 credit is drawn only when you confirm.</p>
+                    </div>
+                  </li>
+                </ol>
+
+                <div class="decision-intake-rail-stack">
+                  <section class="decision-destination-card" aria-labelledby="decision-destination-heading">
+                    <div class="decision-destination-head">
+                      <div class="decision-destination-copy">
+                        <span class="decision-intake-kicker">Destination</span>
+                        <strong id="decision-destination-heading">Delivery email</strong>
+                      </div>
+                      <button class="decision-change-link" id="decision-open-advanced" type="button" aria-expanded="false" aria-controls="decision-destination-fields">Change</button>
+                    </div>
+                    <p class="microcopy decision-workspace-note" id="decision-workspace-note">Add delivery email</p>
+                    <div class="decision-destination-fields" id="decision-destination-fields" hidden>
+                      <div class="decision-form-grid">
+                        <div class="decision-field">
+                          <label for="decision-email" id="decision-email-label">Email</label>
+                          <input id="decision-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" inputmode="email" aria-describedby="decision-email-error"/>
+                          <p class="decision-field-error" id="decision-email-error" aria-live="polite" hidden></p>
+                        </div>
+
+                        <div class="decision-field">
+                          <label for="decision-company" id="decision-company-label">Team label (optional)</label>
+                          <input id="decision-company" name="company" type="text" placeholder="Optional: Acme Growth" autocomplete="organization" aria-describedby="decision-company-error"/>
+                          <p class="decision-field-error" id="decision-company-error" aria-live="polite" hidden></p>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="decision-mode-block decision-mode-block--rail" aria-labelledby="decision-mode-heading">
+                    <div class="decision-mode-head">
+                      <div>
+                        <span class="decision-section-kicker">Option posture</span>
+                        <h4 id="decision-mode-heading">Options</h4>
+                        <p class="microcopy" id="decision-mode-help">Choose how much drafting you want.</p>
+                      </div>
+                    </div>
+                    <div class="decision-mode-pills" role="group" aria-label="Options source mode">
+                      <button class="decision-mode-pill is-selected" type="button" data-option-readiness-control data-option-readiness="needs_shaping" aria-pressed="true">
+                        <strong>Draft them for me</strong>
+                        <span>Start from the question.</span>
+                      </button>
+                      <button class="decision-mode-pill" type="button" data-option-readiness-control data-option-readiness="partial" aria-pressed="false">
+                        <strong>Tighten rough options</strong>
+                        <span>Clean up what I have.</span>
+                      </button>
+                      <button class="decision-mode-pill" type="button" data-option-readiness-control data-option-readiness="ready" aria-pressed="false">
+                        <strong>Compare exact options</strong>
+                        <span>Use the exact 2-6 options.</span>
+                      </button>
+                    </div>
+                    <input id="decision-option-readiness" name="option_readiness" type="hidden" value="needs_shaping"/>
+                    <p class="decision-field-error" id="decision-option-readiness-error" aria-live="polite" hidden></p>
+
+                    <article class="decision-option-mode-note" id="decision-option-mode-note">
+                      <strong>Krafthaus drafts the first option set.</strong>
+                      <p class="microcopy">Leave it blank if you want the first comparison drafted for you.</p>
+                    </article>
+                  </section>
+                </div>
+
+                <div class="decision-intake-rail-actions">
+                  <button
+                    class="button ghost decision-fill-example decision-fill-example--quiet"
+                    id="decision-fill-decide-example"
+                    type="button"
+                    data-track-id="decision_fill_decide_example"
+                  >
+                    Load pricing example
+                  </button>
+                  <p class="microcopy">See a founder-style example first.</p>
+                </div>
+              </aside>
+
+              <div class="decision-intake-main">
+                <div class="decision-composer-head">
+                  <div class="decision-composer-copy">
+                    <span class="decision-composer-kicker">Decision intake</span>
+                    <h4>Three required inputs.</h4>
+                    <p class="microcopy">Founders, PMs, and debate-heavy teams all start the same way.</p>
+                  </div>
+                  <ul class="decision-composer-meta" aria-label="Submission facts">
+                    <li>3 required fields</li>
+                    <li>1 credit on confirm</li>
+                    <li>Files optional</li>
+                  </ul>
+                </div>
+
+                <form class="decision-form" id="decision-form" novalidate>
+              <label class="sr-only" for="decision-website">Website (leave blank)</label>
+              <input class="sr-only" id="decision-website" name="website" type="text" autocomplete="off" tabindex="-1"/>
+              <input id="decision-type" name="decision_type" type="hidden" value="custom"/>
+              <input id="decision-kpi-count" name="kpi_brief_count" type="hidden" value="1"/>
+
+              <article class="decision-example-input" id="decision-example-input" aria-label="Real decision example" hidden>
+                <span>Real example: decide.fyi extra-usage billing decision</span>
+                <p><strong>KPI metric:</strong> Expansion MRR from paid API accounts near monthly usage limits</p>
+                <p><strong>Baseline:</strong> $8,700 (last 30 days; 42 accounts above 90% capacity) <strong>Target:</strong> &gt;= $12,000 within 45 days</p>
+                <p><strong>Decision question:</strong> Should decide use automatic overage billing or burst packs for extra API usage?</p>
+                <p><strong>Options:</strong> A) Burst packs only, B) Automatic overage billing, C) Hybrid with optional capped overage</p>
+                <p><strong>Constraint:</strong> No surprise billing, explicit spend caps + usage alerts, churn must stay &lt;= 2.0%, support SLA must stay &gt;= 95%</p>
+              </article>
+
+              <div class="decision-field decision-field--hero">
+                <div class="decision-label-row">
+                  <label for="decision-notes">What's the call?</label>
+                  <button class="decision-info-button" type="button" data-info-toggle="decision-notes-hint" aria-controls="decision-notes-hint" aria-expanded="false">
+                    <span class="sr-only">More info about the decision question field</span>i
+                  </button>
+                </div>
+                <div class="decision-call-shell">
+                  <textarea id="decision-notes" class="decision-call-input" name="notes" rows="3" placeholder="Example: Should we raise Starter pricing, ship the onboarding checklist this sprint, or keep the current flow another cycle?" aria-describedby="decision-notes-error decision-notes-hint" required></textarea>
+                  <div class="decision-call-footer" aria-label="Example decision questions">
+                    <span class="decision-call-footer-label">Try an example</span>
+                    <div class="decision-template-row">
+                      <button class="decision-template-chip" type="button" data-decision-template="Should we raise pricing now, keep it flat, or test a narrower packaging change first?" data-track-id="decision_template_pricing_example">Pricing</button>
+                      <button class="decision-template-chip" type="button" data-decision-template="Should we ship this now, hold it for a cleaner version, or release a lighter pilot first?" data-track-id="decision_template_product_example">Ship / hold</button>
+                      <button class="decision-template-chip" type="button" data-decision-template="Should we standardize one process now, keep team-specific workflows, or pilot a hybrid before deciding?" data-track-id="decision_template_team_example">Team decision</button>
+                    </div>
+                  </div>
+                </div>
+                <p class="microcopy decision-field-hint" id="decision-notes-hint" hidden>Name the one pricing, product, or team call that needs a decision now.</p>
+                <p class="decision-field-error decision-notes-error" id="decision-notes-error" aria-live="polite" hidden></p>
+              </div>
+
+              <section class="decision-essentials" aria-labelledby="decision-essentials-heading">
+                <div class="decision-section-head">
+                  <div>
+                    <span class="decision-section-kicker">Required</span>
+                    <h4 id="decision-essentials-heading">Metric + guardrail</h4>
+                    <p class="microcopy" id="decision-essentials-help">One KPI and one hard line.</p>
+                  </div>
+                </div>
+                <div class="decision-essentials-grid">
+                  <div class="decision-field">
+                    <div class="decision-label-row">
+                      <label for="decision-kpi-metric">Primary KPI</label>
+                      <button class="decision-info-button" type="button" data-info-toggle="decision-kpi-metric-hint" aria-controls="decision-kpi-metric-hint" aria-expanded="false">
+                        <span class="sr-only">More info about the optimization field</span>i
+                      </button>
+                    </div>
+                    <input id="decision-kpi-metric" name="kpi_metric" type="text" placeholder="Example: Net revenue retention, activation rate, or feature adoption" aria-describedby="decision-kpi-metric-error decision-kpi-metric-hint" required/>
+                    <p class="microcopy decision-field-hint" id="decision-kpi-metric-hint" hidden>Name the outcome that matters most.</p>
+                    <p class="decision-field-error" id="decision-kpi-metric-error" aria-live="polite" hidden></p>
+                  </div>
+
+                  <div class="decision-field">
+                    <div class="decision-label-row">
+                      <label for="decision-constraint">Guardrail</label>
+                      <button class="decision-info-button" type="button" data-info-toggle="decision-constraint-hint" aria-controls="decision-constraint-hint" aria-expanded="false">
+                        <span class="sr-only">More info about the constraint field</span>i
+                      </button>
+                    </div>
+                    <input id="decision-constraint" name="constraint" type="text" placeholder="Example: no surprise billing, no activation drop, no roadmap slip" aria-describedby="decision-constraint-error decision-constraint-hint" required/>
+                    <p class="microcopy decision-field-hint" id="decision-constraint-hint" hidden>One hard line is enough.</p>
+                    <p class="decision-field-error" id="decision-constraint-error" aria-live="polite" hidden></p>
+                  </div>
+
+                  <div class="decision-field decision-field-span-2">
+                    <div class="decision-label-row">
+                      <label for="decision-kpi-target">What does success look like?</label>
+                      <button class="decision-info-button" type="button" data-info-toggle="decision-kpi-target-hint" aria-controls="decision-kpi-target-hint" aria-expanded="false">
+                        <span class="sr-only">More info about the success framing field</span>i
+                      </button>
+                    </div>
+                    <input id="decision-kpi-target" name="kpi_target" type="text" placeholder="Example: >= +$3,300 within 45 days while churn stays <= 2.0%" aria-describedby="decision-kpi-target-error decision-kpi-target-hint"/>
+                    <p class="microcopy decision-field-hint" id="decision-kpi-target-hint" hidden>Optional. Add the target and time window if you already know how success should be framed.</p>
+                    <p class="decision-field-error" id="decision-kpi-target-error" aria-live="polite" hidden></p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="decision-options-block" id="decision-options-block" hidden>
+                <div class="decision-label-row">
+                  <label id="decision-options-label" for="decision-options">Options (2-6, one per line)</label>
+                  <button class="decision-info-button" type="button" data-info-toggle="decision-options-hint" aria-controls="decision-options-hint" aria-expanded="false">
+                    <span class="sr-only">More info about the options field</span>i
+                  </button>
+                </div>
+                <textarea id="decision-options" name="options" rows="4" placeholder="Option A: Burst packs only&#10;Option B: Automatic overage billing&#10;Option C: Hybrid with capped auto-overage" aria-describedby="decision-options-error decision-options-hint"></textarea>
+                <p class="microcopy decision-field-hint" id="decision-options-hint" hidden>Add rough directions if you have them.</p>
+                <p class="decision-field-error decision-options-error" id="decision-options-error" aria-live="polite" hidden></p>
+              </section>
+
+              <section class="decision-context-notes" aria-labelledby="decision-context-notes-heading">
+                <div class="decision-section-head">
+                  <div>
+                    <span class="decision-section-kicker">Context notes</span>
+                    <h4 id="decision-context-notes-heading">Add the disagreement or facts that matter.</h4>
+                    <p class="microcopy">Use text when the stakes, disagreement, or missing context are part of the problem.</p>
+                  </div>
+                </div>
+
+                <div class="decision-field">
+                  <div class="decision-label-row">
+                    <label for="decision-friction">Why is this hard?</label>
+                    <button class="decision-info-button" type="button" data-info-toggle="decision-friction-hint" aria-controls="decision-friction-hint" aria-expanded="false">
+                      <span class="sr-only">More info about the friction field</span>i
+                    </button>
+                  </div>
+                  <textarea id="decision-friction" name="decision_friction" rows="3" placeholder="Example: Founder wants monetization now, PM wants a cleaner rollout, and the team is split on which tradeoff matters most." aria-describedby="decision-friction-error decision-friction-hint"></textarea>
+                  <p class="microcopy decision-field-hint" id="decision-friction-hint" hidden>Competing views, uncertainty, or stakes.</p>
+                  <p class="decision-field-error decision-options-error" id="decision-friction-error" aria-live="polite" hidden></p>
+                </div>
+
+                <div class="decision-field">
+                  <div class="decision-label-row">
+                    <label for="decision-company-data">What should Krafthaus know?</label>
+                    <button class="decision-info-button" type="button" data-info-toggle="decision-company-data-hint" aria-controls="decision-company-data-hint" aria-expanded="false">
+                      <span class="sr-only">More info about the context notes field</span>i
+                    </button>
+                  </div>
+                  <textarea id="decision-company-data" name="company_data" rows="4" placeholder="Paste KPI snapshots, customer feedback, roadmap constraints, meeting notes, or links." aria-describedby="decision-company-data-error decision-company-data-hint"></textarea>
+                  <p class="microcopy decision-field-hint" id="decision-company-data-hint" hidden>Facts beat summaries. A few strong points is enough.</p>
+                  <p class="decision-field-error decision-company-data-error" id="decision-company-data-error" aria-live="polite" hidden></p>
+                </div>
+              </section>
+
+              <p class="decision-submit-note">Preview the packet first. 1 credit is drawn only when you confirm the run.</p>
+              <button class="button primary" type="submit" data-track-id="decision_submit_request" id="decision-submit-button">Preview packet</button>
+              <div class="form-status" id="decision-status" data-default-message="Question + KPI + one non-negotiable is enough to preview your packet." role="status" aria-live="polite">Question + KPI + one non-negotiable is enough to preview your packet.</div>
+              <p class="decision-legal">
+                By submitting, you agree to our
+                <a href="/terms/">Terms</a> and
+                <a href="/privacy/">Privacy Policy</a>.
+              </p>
+                </form>
+              </div>
+            </div>
+            <article class="decision-resume-loading" id="decision-resume-loading" hidden aria-live="polite">
+              <span class="decision-section-kicker">Resume review</span>
+              <h4>Reopening the saved packet</h4>
+              <p class="microcopy">Loading the exact review state so you can continue editing without starting over.</p>
+            </article>
+
+            <article class="decision-status-loading" id="decision-status-loading" hidden aria-live="polite">
+              <span class="decision-section-kicker">Decision review</span>
+              <h4>Loading the latest review state</h4>
+              <p class="microcopy">Keeping this review inside workspace so you can resolve it without switching pages.</p>
+            </article>
+
+            <section class="status-shell decision-workspace-status" id="decision-workspace-status" aria-label="Decision review status" hidden>
+              <p class="decision-section-kicker" id="decision-workspace-status-kicker">Decision review</p>
+              <h4 id="decision-workspace-status-title" tabindex="-1">Loading review state</h4>
+              <p class="microcopy decision-workspace-status-lead" id="decision-workspace-status-lead">Loading the latest decision state in workspace.</p>
+
+              <p class="status-message" id="decision-workspace-status-message">Loading review state.</p>
+
+              <div class="status-summary-grid" aria-label="Decision summary">
+                <article class="status-summary-card">
+                  <span>Decision ID</span>
+                  <strong id="decision-workspace-status-summary-id">--</strong>
+                </article>
+                <article class="status-summary-card">
+                  <span>Current state</span>
+                  <strong id="decision-workspace-status-summary-state">--</strong>
+                </article>
+                <article class="status-summary-card">
+                  <span>Last updated</span>
+                  <strong id="decision-workspace-status-summary-updated">--</strong>
+                </article>
+              </div>
+
+              <div class="status-progress" aria-label="Decision progress">
+                <article class="status-step" id="decision-workspace-progress-submitted">
+                  <span>01</span>
+                  <strong>Submitted</strong>
+                </article>
+                <article class="status-step" id="decision-workspace-progress-review">
+                  <span>02</span>
+                  <strong>Review</strong>
+                </article>
+                <article class="status-step" id="decision-workspace-progress-confirmed">
+                  <span>03</span>
+                  <strong>Confirmed</strong>
+                </article>
+                <article class="status-step" id="decision-workspace-progress-execution">
+                  <span>04</span>
+                  <strong>Run live</strong>
+                </article>
+                <article class="status-step" id="decision-workspace-progress-ready">
+                  <span>05</span>
+                  <strong>Ready</strong>
+                </article>
+              </div>
+
+              <div class="status-panels">
+                <article class="status-panel">
+                  <h2 id="decision-workspace-status-fixes-title">What to fix now</h2>
+                  <p id="decision-workspace-status-fixes-copy">Loading the next action.</p>
+                  <ul class="status-timeline-list" id="decision-workspace-status-fixes-list"></ul>
+                </article>
+
+                <article class="status-panel">
+                  <h2>Packet details</h2>
+                  <ul class="status-timeline-list" id="decision-workspace-status-details-list"></ul>
+                </article>
+              </div>
+
+              <article class="status-panel">
+                <h2>Next step</h2>
+                <p id="decision-workspace-status-next-step">Open workspace to continue from your decision list.</p>
+                <div class="status-action-row">
+                  <a class="button primary" href="/workspace" id="decision-workspace-status-primary-link">Back to workspace</a>
+                  <a class="button ghost" href="#" id="decision-workspace-status-memo-link" hidden target="_blank" rel="noopener noreferrer">Open memo PDF</a>
+                  <a class="button ghost" href="#" id="decision-workspace-status-audit-link" hidden target="_blank" rel="noopener noreferrer">Open audit PDF</a>
+                </div>
+              </article>
+
+              <article class="status-panel" id="decision-workspace-status-timeline-panel" hidden>
+                <h2>Latest updates</h2>
+                <ul class="status-timeline-list" id="decision-workspace-status-timeline"></ul>
+              </article>
+            </section>
+
+            <div class="decision-review" id="decision-review" hidden>
+              <section class="decision-review-hero" aria-label="Preview summary">
+                <div class="decision-review-head">
+                  <div class="decision-review-head-copy">
+                    <span class="decision-section-kicker">Packet preview</span>
+                    <h4 id="decision-review-heading" tabindex="-1">Approve the packet</h4>
+                    <p class="microcopy">Krafthaus tightened the draft where needed. Final edits happen here before the 60-minute run starts.</p>
+                  </div>
+                  <div class="decision-review-head-pills" aria-label="Run facts">
+                    <span class="decision-review-head-pill">1 credit on confirm</span>
+                    <span class="decision-review-head-pill">60 min ETA</span>
+                  </div>
+                </div>
+
+                <div class="decision-review-facts" aria-label="Preview facts">
+                  <article class="decision-review-fact" id="decision-review-blocker-fact">
+                    <span>Needs edit</span>
+                    <strong id="decision-review-blocker-count">0 items</strong>
+                  </article>
+                  <article class="decision-review-fact">
+                    <span>Optional</span>
+                    <strong id="decision-review-warning-count">0 items</strong>
+                  </article>
+                  <article class="decision-review-fact">
+                    <span>Options</span>
+                    <strong id="decision-review-option-count">0 options</strong>
+                  </article>
+                </div>
+              </section>
+
+              <div class="decision-review-frame">
+                <div class="decision-review-main">
+                  <section class="decision-review-section decision-review-section--question">
+                    <div class="decision-review-section-head">
+                      <div>
+                        <span class="decision-section-kicker">Core packet</span>
+                        <h5>Decision question</h5>
+                      </div>
+                      <p class="microcopy">The one call this run should resolve.</p>
+                    </div>
+                    <div class="decision-field">
+                      <label for="decision-review-question" class="sr-only">Decision question</label>
+                      <textarea id="decision-review-question" rows="2" placeholder="One clear decision question"></textarea>
+                    </div>
+                  </section>
+
+                  <section class="decision-review-section">
+                    <div class="decision-review-section-head">
+                      <div>
+                        <span class="decision-section-kicker">Core criteria</span>
+                        <h5>KPI, guardrail, and success framing</h5>
+                      </div>
+                      <p class="microcopy">Keep it short and explicit.</p>
+                    </div>
+                    <div class="decision-review-grid decision-review-grid--core">
+                      <div class="decision-field">
+                        <label for="decision-review-kpi-metric">Primary KPI</label>
+                        <input id="decision-review-kpi-metric" type="text" placeholder="Primary KPI"/>
+                      </div>
+                      <div class="decision-field">
+                        <label for="decision-review-kpi-target">What success looks like</label>
+                        <input id="decision-review-kpi-target" type="text" placeholder="Target KPI outcome"/>
+                      </div>
+                      <div class="decision-field decision-field-span-2">
+                        <label for="decision-review-constraints">Guardrail</label>
+                        <textarea id="decision-review-constraints" rows="2" placeholder="Primary guardrail"></textarea>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="decision-review-section decision-review-option-section" aria-labelledby="decision-review-options-heading">
+                    <div class="decision-review-section-head decision-review-section-head--options">
+                      <div class="decision-review-option-copy">
+                        <span class="decision-section-kicker">Comparison set</span>
+                        <label id="decision-review-options-heading" for="decision-review-options">Options</label>
+                      </div>
+                      <p class="microcopy">Drafted options stay editable until you confirm.</p>
+                    </div>
+                    <div class="decision-review-option-list" id="decision-review-option-list"></div>
+                    <textarea id="decision-review-options" rows="5" placeholder="Option A&#10;Option B&#10;Option C" hidden></textarea>
+                  </section>
+                </div>
+
+                <aside class="decision-review-aside" aria-label="Review notes">
+                  <div class="decision-review-priority">
+                    <article class="decision-review-list-card decision-review-list-card--priority" id="decision-review-blockers-card">
+                      <h5>Needs edit</h5>
+                      <ul class="decision-review-list" id="decision-review-blockers"></ul>
+                    </article>
+                    <article class="decision-review-list-card decision-review-list-card--priority">
+                      <h5>Optional</h5>
+                      <ul class="decision-review-list" id="decision-review-warnings"></ul>
+                    </article>
+                  </div>
+
+                  <details class="decision-review-details">
+                    <summary>
+                      <span>Optional details</span>
+                      <span class="decision-review-details-summary" id="decision-review-details-summary">Baseline, notes, and IDs</span>
+                    </summary>
+                    <p class="microcopy">Useful if you want a tighter packet before the run starts.</p>
+
+                    <div class="decision-review-grid">
+                      <div class="decision-field">
+                        <label for="decision-review-kpi-baseline">Baseline</label>
+                        <input id="decision-review-kpi-baseline" type="text" placeholder="Current measured baseline"/>
+                      </div>
+                      <div class="decision-field">
+                        <label for="decision-review-kpi-window">Window</label>
+                        <input id="decision-review-kpi-window" type="text" placeholder="Example: 45 days"/>
+                      </div>
+                    </div>
+
+                    <div class="decision-field">
+                      <label for="decision-review-company-data">Context notes</label>
+                      <textarea id="decision-review-company-data" rows="3" placeholder="Current churn&#10;Current usage&#10;Current expansion baseline"></textarea>
+                    </div>
+
+                    <div class="decision-review-lists decision-review-lists--supporting">
+                      <article class="decision-review-list-card">
+                        <h5>IDs &amp; status</h5>
+                        <dl class="decision-review-meta" aria-label="Decision packet summary">
+                          <div>
+                            <dt>Decision ID</dt>
+                            <dd id="decision-review-intake-id">pending</dd>
+                          </div>
+                          <div>
+                            <dt>Packet ID</dt>
+                            <dd id="decision-review-packet-id">pending</dd>
+                          </div>
+                          <div>
+                            <dt>Stage</dt>
+                            <dd id="decision-review-stage">review_required</dd>
+                          </div>
+                          <div>
+                            <dt>Status</dt>
+                            <dd id="decision-review-status-label">review_required</dd>
+                          </div>
+                        </dl>
+                      </article>
+                    </div>
+                  </details>
+                </aside>
+              </div>
+
+              <div class="decision-review-footer">
+                <div class="form-status" id="decision-review-status" role="status" aria-live="polite">
+                  Preview ready. 1 credit is drawn only when you confirm the run.
+                </div>
+
+                <div class="decision-review-feedback" id="decision-review-feedback" hidden aria-live="polite">
+                  <strong id="decision-review-feedback-title">Starting run</strong>
+                  <span id="decision-review-feedback-detail">Krafthaus is saving the packet and starting the run.</span>
+                </div>
+
+                <div class="decision-thankyou-actions decision-review-actions">
+                  <button class="button ghost" type="button" id="decision-review-back">Back to intake</button>
+                  <button class="button primary" type="button" id="decision-review-confirm">Confirm and start run</button>
+                </div>
+              </div>
+            </div>
+            <template id="decision-review-option-template">
+              <article class="decision-review-option-card">
+                <div class="decision-review-option-head">
+                  <div class="decision-review-option-meta">
+                    <span class="decision-review-option-label">Option A</span>
+                    <span class="decision-review-option-badge">You provided</span>
+                  </div>
+                  <p class="microcopy decision-review-option-caption">Directly editable before the run starts.</p>
+                </div>
+                <textarea class="decision-review-option-input" rows="2"></textarea>
+              </article>
+            </template>
+            <div class="decision-thankyou" id="decision-thankyou" hidden>
+              <div class="decision-thankyou-head">
+                <h4 id="decision-thankyou-heading" tabindex="-1">Decision packet locked</h4>
+                <p class="microcopy">Target after run starts: <strong id="decision-reply-by">exactly 60 minutes</strong></p>
+              </div>
+
+              <article class="decision-status-track" aria-label="Current decision status">
+                <div class="decision-status-step is-complete" id="decision-status-step-submitted">
+                  <span>Step 1</span>
+                  <strong>Submitted</strong>
+                  <p>Request accepted. ID issued.</p>
+                </div>
+                <div class="decision-status-step is-next" id="decision-status-step-scope">
+                  <span>Step 2</span>
+                  <strong>Packet locked</strong>
+                  <p>Confirmed and waiting for credit or execution handoff.</p>
+                </div>
+                <div class="decision-status-step" id="decision-status-step-execution">
+                  <span>Step 3</span>
+                  <strong>Decision run live</strong>
+                  <p>Evidence review and winner assembly.</p>
+                </div>
+                <div class="decision-status-step" id="decision-status-step-delivery">
+                  <span>Step 4</span>
+                  <strong>Ready</strong>
+                  <p>Memo, audit trace, PDF export.</p>
+                </div>
+              </article>
+              <p class="microcopy decision-status-current" id="decision-status-current">
+                Current status: packet locked. Credit confirmation or execution handoff is next. Once the run starts, the memo unlocks after <strong id="decision-next-milestone">exactly 60 minutes</strong>.
+              </p>
+
+              <div class="decision-ref-row">
+                <p class="microcopy">Decision ID: <span class="decision-ref-id" id="decision-intake-id">pending</span></p>
+                <div class="decision-ref-actions">
+                  <button class="button ghost decision-copy-id" type="button" id="decision-copy-id">Copy ID</button>
+                </div>
+              </div>
+
+              <div class="decision-summary-grid" aria-label="Submitted decision summary">
+                <div>
+                  <span>Workspace</span>
+                  <strong id="decision-summary-company">-</strong>
+                </div>
+                <div>
+                  <span>Destination</span>
+                  <strong id="decision-summary-email">-</strong>
+                </div>
+                <div>
+                  <span>Typical turnaround</span>
+                  <strong id="decision-summary-turnaround">Exactly 60 minutes</strong>
+                </div>
+                <div>
+                  <span>Option mode</span>
+                  <strong id="decision-summary-option-readiness">-</strong>
+                </div>
+              </div>
+
+              <div class="decision-summary-question">
+                <span>Submitted call</span>
+                <p class="microcopy" id="decision-summary-question">-</p>
+              </div>
+
+              <p class="microcopy">Track this run in workspace.</p>
+
+              <div class="decision-thankyou-actions">
+                <a class="button primary" href="/workspace" data-track-id="decision_view_dashboard">Open workspace</a>
+                <button class="button decision-secondary-action" type="button" id="decision-another">Run another decision</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card decision-includes-card" data-reveal style="--delay: 90ms">
+            <span class="badge">What you receive</span>
+            <h3>Decision memo output</h3>
+            <ul class="feature-list">
+              <li><span class="feature-dot" aria-hidden="true"></span>Decision recommendation</li>
+              <li><span class="feature-dot" aria-hidden="true"></span>KPI forecast</li>
+              <li><span class="feature-dot" aria-hidden="true"></span>Risk checks</li>
+              <li><span class="feature-dot" aria-hidden="true"></span>Memo + audit trace</li>
+            </ul>
+            <p class="microcopy">Includes recommendation, KPI forecast, guardrails, and audit trace in one output package.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <div class="decision-intake-modal" id="decision-intake-modal" hidden aria-hidden="true">
+    <div class="decision-intake-modal-backdrop" data-decision-modal-close></div>
+    <section class="decision-intake-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="decision-intake-modal-title">
+      <button class="decision-intake-modal-close" type="button" aria-label="Close decision modal" data-decision-modal-close>&times;</button>
+      <header class="decision-intake-modal-header">
+        <p class="pill">Decision request</p>
+        <h2 id="decision-intake-modal-title">Run a decision</h2>
+        <p>Preview one decision now. Confirm the run when the packet looks right, then the memo unlocks exactly 60 minutes after it goes live.</p>
+      </header>
+      <div class="decision-intake-modal-body" id="decision-intake-modal-body"></div>
+    </section>
+  </div>
+
+  <div class="mobile-cta" aria-label="Quick actions">
+    <a class="button primary" id="mobile-primary-cta" href="/api/memo-pdf?live=1" target="_blank" rel="noopener" data-dynamic-intent="sample" data-track-id="mobile_open_sample_brief">See sample brief</a>
+    <a class="button ghost" id="mobile-secondary-cta" href="/pricing" data-dynamic-intent="link" data-track-id="mobile_open_pricing">Pricing</a>
+  </div>
+  <script>
+    if (window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__) window.__KRAFTHAUS_APPLY_AUTH_HINT_UI__();
+  </script>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-inline-copy">
+        Krafthaus · Built by <a href="https://signalnio.com/stack" target="_blank" rel="noopener noreferrer">Signalnio</a>
+        · Powered by <a href="https://decide.fyi" target="_blank" rel="noopener noreferrer">Decide.fyi Decision API</a>
+      </p>
+      <div class="footer-links">
+        <span class="footer-status"><span class="footer-status-dot" aria-hidden="true"></span>All systems operational</span>
+        <a data-contact-email href="#email">hello [at] krafthaus.app</a>
+        <a href="https://x.com/krafthaushq" target="_blank" rel="noopener noreferrer">@krafthaushq</a>
+      </div>
+    </div>
+    <div class="container footer-utility-links" aria-label="Footer links">
+      <a href="/status">Status</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const address = ["hello", "krafthaus.app"].join(String.fromCharCode(64));
+      document.querySelectorAll("[data-contact-email]").forEach((node) => {
+        node.setAttribute("href", `mailto:${address}`);
+        node.textContent = address;
+      });
+      document.querySelectorAll("[data-contact-email-text]").forEach((node) => {
+        node.textContent = address;
+      });
+    })();
+  </script>
+</body>
+</html>

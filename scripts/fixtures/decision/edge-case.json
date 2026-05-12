@@ -1,0 +1,43 @@
+{
+  "id": "edge-case",
+  "request": {
+    "request_id": "fx-edge-001",
+    "decision_type": "policy_gate",
+    "prompt": "Should we approve rollout for the selected variant this sprint?",
+    "context": {
+      "goal": "Issue one deterministic go/no-go call for sprint dispatch.",
+      "constraints": [
+        "Policy checks must pass",
+        "Signal quality threshold must be met",
+        "Decision owner must be identified"
+      ],
+      "options": ["approve", "deny"],
+      "inputs": {
+        "signal_quality": 0.81,
+        "support_delta_pp": 2.2,
+        "margin_pct": 63
+      }
+    }
+  },
+  "upstream": {
+    "verdict": "approve",
+    "probability": "81%",
+    "result": {
+      "recommended_option": "approve"
+    },
+    "scorecard": [
+      { "id": "approve", "score": 0.88, "confidence": "81%", "impact": "policy-safe", "risk_level": "low", "rank": 1 },
+      { "id": "deny", "score": 0.41, "confidence": "54%", "impact": "no launch", "risk_level": "low", "rank": 2 }
+    ],
+    "tradeoffs": ["Approve path increases sprint velocity while preserving policy constraints."],
+    "nextActions": ["Proceed with rollout and monitor day-7 KPI."],
+    "citations": ["Policy sourcebook v1"],
+    "meta": {
+      "request_id": "up-edge-001"
+    }
+  },
+  "expect": {
+    "http_status": 200,
+    "status": "degraded"
+  }
+}

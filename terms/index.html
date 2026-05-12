@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Krafthaus terms for website access, workspace use, credits, and decision workflow outputs."/>
+  <link rel="canonical" href="https://www.krafthaus.app/terms"/>
+  <title>Terms - Krafthaus</title>
+  <link rel="icon" href="/favicon.png?v=20260316b" type="image/png" sizes="32x32"/>
+  <link rel="shortcut icon" href="/favicon.ico?v=20260316b" type="image/x-icon"/>
+  <link rel="apple-touch-icon" href="/favicon.png?v=20260316b"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../styles.css?v=20260501c"/>
+</head>
+<body class="page-legal">
+  <a class="skip-link" href="#top">Skip to main content</a>
+  <header class="nav nav--site nav--utility">
+    <div class="container nav-inner">
+      <div class="nav-brand-group">
+        <a class="brand brand-wordmark" href="/" aria-label="Krafthaus home">
+          <img class="brand-wordmark-icon" src="/favicon.png?v=20260316b" alt="" aria-hidden="true" width="38" height="38"/>
+          <img class="brand-wordmark-image" src="/watermarkslimreal-alpha.png?v=20260417b" alt="Krafthaus" width="220" height="55"/>
+        </a>
+        <span class="nav-context-chip">Policies</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/status">Status</a>
+        <a href="/privacy">Privacy</a>
+        <a class="is-active" href="/terms" aria-current="page">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-signin-link" href="/workspace" data-auth-intent="signin">Sign in</a>
+      </div>
+    </div>
+    <nav class="container mobile-subnav mobile-subnav--site" aria-label="Section navigation">
+      <a href="/status">Status</a>
+      <a href="/privacy">Privacy</a>
+      <a class="is-active" href="/terms" aria-current="page">Terms</a>
+      <a href="/workspace" data-auth-intent="signin">Sign in</a>
+    </nav>
+  </header>
+  <script>
+    (function applyKrafthausAuthHint(doc, win) {
+      var hint = null;
+      try {
+        hint = JSON.parse(win.localStorage.getItem("krafthaus.authHint.v1") || "null");
+      } catch (error) {
+        void error;
+      }
+      if (!hint || !hint.signedIn) return;
+      var label = hint.userLabel ? "Workspace for " + hint.userLabel : "Workspace";
+      var links = doc.querySelectorAll('[data-auth-intent="signin"]');
+      for (var index = 0; index < links.length; index += 1) {
+        links[index].textContent = "Workspace";
+        links[index].setAttribute("href", "/workspace");
+        links[index].setAttribute("aria-label", label);
+      }
+    })(document, window);
+  </script>
+
+  <main class="legal-page" id="top">
+    <div class="container legal-wrap">
+      <div class="legal-header">
+        <h1>Terms of Use</h1>
+        <p>Last updated: April 15, 2026. These terms govern access to the Krafthaus website, workspace, and decision workflows.</p>
+      </div>
+
+      <article class="legal-card">
+        <section class="legal-section">
+          <h2>Service Description</h2>
+          <p>Krafthaus provides a decision workflow that captures structured preference evidence, prepares decision packets, and supports deterministic runtime execution on decide.fyi when approved by the user.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Decision Scope</h2>
+          <ul>
+            <li>The decision analysis flow is intended for business decisions, not emergency or safety-critical use.</li>
+            <li>Published examples and metrics may include seeded or anonymized sample data unless explicitly marked as production data.</li>
+            <li>Krafthaus may update workflow formats as the product evolves.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>Credits and Billing</h2>
+          <ul>
+            <li>Paid credits are used to run decision workflows and access related deliverables.</li>
+            <li>Prices may change prospectively. Active purchases are charged at the price shown at checkout.</li>
+            <li>Credit purchases are generally non-refundable except where required by law or when Krafthaus restores a credit because a decision brief cannot be delivered for the submitted brief.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>Your Responsibilities</h2>
+          <ul>
+            <li>Provide accurate decision request information and lawful use cases.</li>
+            <li>Do not submit credentials, payment card data, or regulated personal health data.</li>
+            <li>Review outputs before execution. Final accountability for business decisions remains with your team.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2>Acceptable Use</h2>
+          <p>You may not attempt to disrupt the service, probe for vulnerabilities, scrape restricted data, or use the system for illegal, deceptive, or abusive activity.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Intellectual Property</h2>
+          <p>Krafthaus retains rights to the service, workflow framework, and site materials. You retain rights to content you submit. You grant Krafthaus the limited right to process submitted content as needed to operate the workspace and decision workflow.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Disclaimers And Liability</h2>
+          <p>The service is provided "as is" without warranties of uninterrupted availability or fitness for a specific purpose. To the maximum extent permitted by law, Krafthaus is not liable for indirect or consequential damages arising from service use.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2>Contact</h2>
+          <p>Questions about these terms: <a data-contact-email href="#email">hello [at] krafthaus.app</a> or <a href="https://x.com/krafthaushq" target="_blank" rel="noopener noreferrer">@krafthaushq on X</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-inline-copy">
+        Krafthaus · Built by <a href="https://signalnio.com/stack" target="_blank" rel="noopener noreferrer">Signalnio</a>
+        · Powered by <a href="https://decide.fyi" target="_blank" rel="noopener noreferrer">Decide.fyi Decision API</a>
+      </p>
+      <div class="footer-links">
+        <span class="footer-status"><span class="footer-status-dot" aria-hidden="true"></span>All systems operational</span>
+        <a data-contact-email href="#email">hello [at] krafthaus.app</a>
+        <a href="https://x.com/krafthaushq" target="_blank" rel="noopener noreferrer">@krafthaushq</a>
+      </div>
+    </div>
+    <div class="container footer-utility-links" aria-label="Footer links">
+      <a href="/status">Status</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const address = ["hello", "krafthaus.app"].join(String.fromCharCode(64));
+      document.querySelectorAll("[data-contact-email]").forEach((node) => {
+        node.setAttribute("href", `mailto:${address}`);
+        node.textContent = address;
+      });
+    })();
+  </script>
+</body>
+</html>

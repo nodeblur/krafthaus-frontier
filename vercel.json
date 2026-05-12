@@ -1,0 +1,224 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/delivery-reconcile",
+      "schedule": "*/10 * * * *"
+    }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/research/decision-packets-kpi-critical-product-decisions",
+      "destination": "/decision-packets.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/research/decision-packets-kpi-critical-product-decisions/",
+      "destination": "/decision-packets.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/research/decision-packets-kpi-critical-product-decisions/krafthaus-decision-packets-research-paper.pdf",
+      "destination": "/decision-packets.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/console",
+      "destination": "/workspace",
+      "permanent": true
+    },
+    {
+      "source": "/console/",
+      "destination": "/workspace",
+      "permanent": true
+    },
+    {
+      "source": "/console/:path*",
+      "destination": "/workspace",
+      "permanent": true
+    },
+    {
+      "source": "/solana",
+      "destination": "/solana/demo",
+      "permanent": true
+    },
+    {
+      "source": "/solana/",
+      "destination": "/solana/demo",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/decision-packets.pdf",
+      "destination": "/research/decision-packets-kpi-critical-product-decisions/krafthaus-decision-packets-research-paper.pdf"
+    },
+    {
+      "source": "/memo-pdf",
+      "destination": "/api/memo-pdf"
+    },
+    {
+      "source": "/memo-pdf=:snapshotId",
+      "destination": "/api/memo-pdf?live=1&snapshotId=:snapshotId"
+    },
+    {
+      "source": "/audit-pdf",
+      "destination": "/api/audit-pdf"
+    },
+    {
+      "source": "/audit-pdf=:snapshotId",
+      "destination": "/api/audit-pdf?live=1&snapshotId=:snapshotId"
+    },
+    {
+      "source": "/example",
+      "destination": "/example/index.html"
+    },
+    {
+      "source": "/example/",
+      "destination": "/example/index.html"
+    },
+    {
+      "source": "/status",
+      "destination": "/status/index.html"
+    },
+    {
+      "source": "/status/",
+      "destination": "/status/index.html"
+    },
+    {
+      "source": "/status/:slug",
+      "destination": "/status/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/solana/index.html"
+    },
+    {
+      "source": "/demo/",
+      "destination": "/solana/index.html"
+    },
+    {
+      "source": "/solana/demo",
+      "destination": "/solana/index.html"
+    },
+    {
+      "source": "/solana/demo/",
+      "destination": "/solana/index.html"
+    },
+    {
+      "source": "/product",
+      "destination": "/api/route-page?route=/product"
+    },
+    {
+      "source": "/product/",
+      "destination": "/api/route-page?route=/product"
+    },
+    {
+      "source": "/workflow",
+      "destination": "/api/route-page?route=/workflow"
+    },
+    {
+      "source": "/workflow/",
+      "destination": "/api/route-page?route=/workflow"
+    },
+    {
+      "source": "/proof",
+      "destination": "/"
+    },
+    {
+      "source": "/proof/",
+      "destination": "/"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/api/route-page?route=/pricing"
+    },
+    {
+      "source": "/pricing/",
+      "destination": "/api/route-page?route=/pricing"
+    },
+    {
+      "source": "/pilot",
+      "destination": "/"
+    },
+    {
+      "source": "/pilot/",
+      "destination": "/"
+    },
+    {
+      "source": "/workspace",
+      "destination": "/api/route-page?route=/workspace"
+    },
+    {
+      "source": "/workspace/",
+      "destination": "/api/route-page?route=/workspace"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/api/route-page?route=/workspace"
+    },
+    {
+      "source": "/dashboard/",
+      "destination": "/api/route-page?route=/workspace"
+    }
+  ]
+}

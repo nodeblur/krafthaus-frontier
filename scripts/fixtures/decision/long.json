@@ -1,0 +1,65 @@
+{
+  "id": "long",
+  "request": {
+    "request_id": "fx-long-001",
+    "decision_type": "pricing_packaging",
+    "prompt": "Select the highest-confidence pricing and packaging variant for the next launch window while preserving margin floor, support capacity, and rollout reliability.",
+    "context": {
+      "goal": "Move paid conversion without increasing churn risk across the first launch window.",
+      "constraints": [
+        "Gross margin must remain above 50%",
+        "Support delta must stay below +4pp",
+        "No multi-region rollout in the same week",
+        "Decision must include measurable KPI threshold",
+        "No dependency on net-new billing provider work"
+      ],
+      "options": [
+        "starter_15_monthly",
+        "starter_20_monthly",
+        "starter_15_annual_default",
+        "starter_18_value_bundle",
+        "starter_14_limited_promo",
+        "starter_19_quarterly_discount"
+      ],
+      "inputs": {
+        "conversion_baseline_pp": 12,
+        "conversion_target_pp": 14.5,
+        "support_load_cap_pp": 4,
+        "margin_floor_pct": 50,
+        "owner": "Product lead"
+      }
+    }
+  },
+  "upstream": {
+    "decision": {
+      "recommended_option": "starter_15_monthly",
+      "confidence": 0.74
+    },
+    "scorecard": [
+      { "option": "starter_15_monthly", "score": 0.9, "confidence": 0.74, "impact": "+2.1pp", "risk": "low", "rank": 1 },
+      { "option": "starter_15_annual_default", "score": 0.79, "confidence": 0.68, "impact": "+1.6pp", "risk": "medium", "rank": 2 },
+      { "option": "starter_18_value_bundle", "score": 0.71, "confidence": 0.64, "impact": "+1.4pp", "risk": "medium", "rank": 3 },
+      { "option": "starter_20_monthly", "score": 0.58, "confidence": 0.59, "impact": "+0.6pp", "risk": "medium", "rank": 4 },
+      { "option": "starter_14_limited_promo", "score": 0.54, "confidence": 0.55, "impact": "+1.0pp", "risk": "high", "rank": 5 },
+      { "option": "starter_19_quarterly_discount", "score": 0.5, "confidence": 0.53, "impact": "+0.8pp", "risk": "high", "rank": 6 }
+    ],
+    "tradeoffs": [
+      "Lower headline price increases conversion but requires careful support monitoring.",
+      "Annual default variant improves cash collection but adds checkout complexity."
+    ],
+    "next_actions": [
+      "Ship winning option in the next release.",
+      "Set KPI checkpoint and rollback threshold before launch.",
+      "Review KPI delta with operator at first-window readout."
+    ],
+    "citations": [
+      { "title": "Launch cohort benchmark", "url": "https://example.com/cohort" },
+      { "title": "Packaging risk notes", "url": "https://example.com/risk" }
+    ],
+    "request_id": "up-long-001"
+  },
+  "expect": {
+    "http_status": 200,
+    "status": "degraded"
+  }
+}

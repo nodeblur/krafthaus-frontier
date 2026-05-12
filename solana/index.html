@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Krafthaus and Decide turn Solana agent, DAO, and treasury actions into auditable decision packets before execution."/>
+  <meta name="robots" content="index,follow"/>
+  <meta name="theme-color" content="#f5f8fc"/>
+  <meta property="og:title" content="Solana Execution Gate | Krafthaus"/>
+  <meta property="og:description" content="Run a Solana-facing decision packet, generate a deterministic verdict, and anchor the packet hash on devnet."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Krafthaus"/>
+  <meta property="og:url" content="https://www.krafthaus.app/solana/demo"/>
+  <meta property="og:image" content="https://www.krafthaus.app/social-card.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Krafthaus Solana execution gate demo"/>
+  <meta property="twitter:card" content="summary_large_image"/>
+  <meta property="twitter:title" content="Solana Execution Gate | Krafthaus"/>
+  <meta property="twitter:description" content="Auditable execution gates for Solana agents, DAOs, and treasury workflows."/>
+  <meta property="twitter:image" content="https://www.krafthaus.app/social-card.png"/>
+  <meta property="twitter:image:alt" content="Krafthaus Solana execution gate demo"/>
+  <link rel="canonical" href="https://www.krafthaus.app/solana/demo"/>
+  <link rel="icon" href="/favicon.png?v=20260316b" type="image/png" sizes="32x32"/>
+  <link rel="preconnect" href="https://esm.sh"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/solana/solana.css?v=20260512g"/>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Krafthaus Solana Execution Gate",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://www.krafthaus.app/solana/demo",
+      "description": "A demo flow that turns a Solana agent or treasury action into a deterministic decision packet and optional devnet Memo anchor.",
+      "creator": {
+        "@type": "Organization",
+        "name": "Krafthaus"
+      }
+    }
+  </script>
+  <script type="module" src="/solana/solana-demo.mjs?v=20260512d"></script>
+  <title>Solana Execution Gate | Krafthaus</title>
+</head>
+<body class="solana-page">
+  <a class="skip-link" href="/solana/demo">Open demo</a>
+  <header class="site-nav">
+    <a class="brand" href="/" aria-label="Krafthaus home">
+      <img src="/favicon.png?v=20260316b" alt="" width="34" height="34" aria-hidden="true"/>
+      <img src="/watermarkslimreal-alpha.png?v=20260417b" alt="Krafthaus" width="166" height="42"/>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="/">Krafthaus</a>
+      <a href="https://www.decide.fyi/" target="_blank" rel="noopener">Decide API</a>
+    </nav>
+    <button class="nav-cta" type="button" data-scroll-demo>Open builder</button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-heading">
+        <p class="eyebrow">Colosseum Frontier demo</p>
+        <h1 id="hero-title">Solana execution gates for agents and DAOs.</h1>
+      </div>
+      <div class="hero-body">
+        <div class="hero-copy">
+          <p class="hero-lede">
+            Before value moves onchain, Krafthaus creates the decision packet and Decide produces the deterministic verdict.
+            The packet hash can be anchored to Solana devnet with a Memo transaction.
+          </p>
+          <div class="hero-actions">
+            <button class="button primary" type="button" data-scroll-demo>Run gate</button>
+            <button class="button secondary" type="button" data-scroll-packet>View packet JSON</button>
+          </div>
+          <div class="hero-proof-strip" aria-label="Demo proof points">
+            <div>
+              <span>Deterministic</span>
+              <strong>Same inputs, same SHA-256 packet hash</strong>
+            </div>
+            <div>
+              <span>Onchain</span>
+              <strong>Optional devnet Memo anchor via Phantom</strong>
+            </div>
+            <div>
+              <span>Inspectable</span>
+              <strong>Copyable JSON packet for judge review</strong>
+            </div>
+          </div>
+        </div>
+        <div class="hero-flow" aria-label="Decision flow summary">
+          <div class="flow-node">
+            <span>01</span>
+            <strong>Proposal</strong>
+            <p>Agent or DAO action request</p>
+          </div>
+          <div class="flow-node is-active">
+            <span>02</span>
+            <strong>Decision packet</strong>
+            <p>Evidence, constraints, guardrails</p>
+          </div>
+          <div class="flow-node">
+            <span>03</span>
+            <strong>Execution gate</strong>
+            <p>Approve, defer, or block</p>
+          </div>
+          <div class="flow-node">
+            <span>04</span>
+            <strong>Solana anchor</strong>
+            <p>Memo hash on devnet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <p class="eyebrow">Live packet builder</p>
+        <h2 id="demo-title">Gate a Solana treasury action</h2>
+        <p>
+          This demo produces a deterministic decision packet locally in the browser. Connect Phantom to write the packet hash to devnet.
+        </p>
+      </div>
+
+      <div class="demo-grid">
+        <form class="gate-form" id="gate-form" novalidate>
+          <div class="field-group">
+            <label for="proposal-name">Action</label>
+            <input
+              id="proposal-name"
+              name="proposalName"
+              value="Release milestone grant to Firedancer analytics contributor"
+              required
+              aria-describedby="proposal-name-feedback"
+            />
+            <p class="field-feedback" id="proposal-name-feedback" hidden></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="dao-name">Owner</label>
+              <input
+                id="dao-name"
+                name="daoName"
+                value="Helios DAO Treasury"
+                required
+                aria-describedby="dao-name-feedback"
+              />
+              <p class="field-feedback" id="dao-name-feedback" hidden></p>
+            </div>
+            <div class="field-group">
+              <label for="sol-amount">SOL amount</label>
+              <input
+                id="sol-amount"
+                name="solAmount"
+                type="number"
+                min="0"
+                step="1"
+                value="48"
+                required
+                aria-describedby="sol-amount-feedback"
+              />
+              <p class="field-feedback" id="sol-amount-feedback" hidden></p>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="risk-level">Execution risk</label>
+                <button
+                  class="info-button"
+                  type="button"
+                  data-info-control="execution-risk"
+                  aria-label="Execution risk: blast radius, reversibility, and sensitivity. Higher risk subtracts points before the verdict."
+                >i</button>
+                <span class="field-tooltip" id="execution-risk-info" aria-hidden="true">
+                  Blast radius, reversibility, and sensitivity. Higher risk subtracts points before the verdict.
+                </span>
+              </div>
+              <select id="risk-level" name="riskLevel">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="evidence-level">Evidence quality</label>
+                <button
+                  class="info-button"
+                  type="button"
+                  data-info-control="evidence-quality"
+                  aria-label="Evidence quality: strength of quorum, policy, recipient, and audit evidence. Stronger evidence raises confidence."
+                >i</button>
+                <span class="field-tooltip" id="evidence-quality-info" aria-hidden="true">
+                  Strength of quorum, policy, recipient, and audit evidence. Stronger evidence raises confidence.
+                </span>
+              </div>
+              <select id="evidence-level" name="evidenceLevel">
+                <option value="thin">Thin</option>
+                <option value="usable">Usable</option>
+                <option value="strong" selected>Strong</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Policy checks</legend>
+            <label class="check-row">
+              <input type="checkbox" name="quorumSigned" checked/>
+              <span>Quorum or multisig approval is present</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" name="budgetWithinPolicy" checked/>
+              <span>Amount fits the treasury policy window</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" name="recipientVerified" checked/>
+              <span>Recipient identity and wallet are verified</span>
+            </label>
+          </fieldset>
+
+          <div class="verdict-factors" aria-label="What changes the verdict">
+            <span class="panel-label">What changes the verdict</span>
+            <div class="factor-grid">
+              <span>Risk level</span>
+              <span>Evidence quality</span>
+              <span>Policy fit</span>
+              <span>Recipient verification</span>
+            </div>
+          </div>
+
+          <div class="scenario-presets" aria-label="Verdict scenario presets">
+            <span class="panel-label">Scenario</span>
+            <div class="preset-row">
+              <button class="preset-button is-active" type="button" data-scenario="approve">Approve</button>
+              <button class="preset-button" type="button" data-scenario="defer">Defer</button>
+              <button class="preset-button" type="button" data-scenario="block">Block</button>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button primary" type="submit">Run decision gate</button>
+            <button class="button secondary" id="reset-demo" type="button">Reset</button>
+          </div>
+          <p class="gate-form-status" id="gate-form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <aside class="result-panel" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <span class="panel-label">Verdict</span>
+              <strong id="verdict-label">APPROVE</strong>
+            </div>
+            <span class="confidence-pill" id="confidence-label">87% confidence</span>
+          </div>
+
+          <dl class="metric-grid">
+            <div>
+              <dt>Decision edge</dt>
+              <dd id="edge-label">+24 pts</dd>
+            </div>
+            <div>
+              <dt>Packet hash</dt>
+              <dd id="hash-label">pending</dd>
+            </div>
+            <div>
+              <dt>Runtime</dt>
+              <dd>decide.fyi v1</dd>
+            </div>
+            <div>
+              <dt>Network</dt>
+              <dd>Solana devnet</dd>
+            </div>
+          </dl>
+
+          <div class="gate-reasons" id="reason-list"></div>
+
+          <div class="memo-preview">
+            <span class="panel-label">Memo payload</span>
+            <code id="memo-label">pending</code>
+          </div>
+
+          <div class="anchor-actions">
+            <button class="button primary" id="anchor-button" type="button">Anchor on devnet</button>
+            <button class="button secondary" id="copy-packet" type="button">Copy packet JSON</button>
+          </div>
+          <p class="wallet-status" id="wallet-status" hidden></p>
+          <a class="explorer-link" id="explorer-link" href="#" target="_blank" rel="noopener" hidden>Open devnet transaction</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="packet-section" aria-labelledby="packet-title">
+      <div class="section-heading">
+        <p class="eyebrow">Machine-readable artifact</p>
+        <h2 id="packet-title">Decision packet JSON</h2>
+      </div>
+      <pre class="packet-output" id="packet-output" tabindex="0">{}</pre>
+    </section>
+
+    <section class="primitive-section" aria-labelledby="primitive-title">
+      <div class="section-heading">
+        <p class="eyebrow">Developer primitive</p>
+        <h2 id="primitive-title">A packet every executor can verify</h2>
+        <p>
+          Every verdict is a deterministic JSON packet with a stable SHA-256 hash. Agents, wallets, DAOs, and apps can require that hash before value moves.
+        </p>
+      </div>
+      <div class="primitive-grid">
+        <article>
+          <span>01</span>
+          <h3>Create packet</h3>
+          <p>Action, owner, value, policy checks, evidence quality, and execution risk become one reviewable artifact.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Require verdict</h3>
+          <p>The executor only proceeds when the packet returns APPROVE, with failed policy checks preserved in JSON.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Anchor hash</h3>
+          <p>The packet hash can travel with a Solana Memo, treasury log, agent trace, or downstream dispute record.</p>
+        </article>
+      </div>
+      <div class="integration-strip" aria-label="Example integration pattern">
+        <div>
+          <span class="panel-label">Integration pattern</span>
+          <p>Gate the action, require APPROVE, attach the packet hash to execution.</p>
+          <div class="integration-actions">
+            <a class="button secondary" href="/solana/packet-schema.json" target="_blank" rel="noopener">Open packet schema</a>
+          </div>
+        </div>
+        <pre><code>const packet = await createDecisionPacket(action, policy);
+if (packet.verdict !== "APPROVE") throw new Error("Execution gated");
+await sendWithMemo(packet.packet_hash_sha256);</code></pre>
+      </div>
+    </section>
+
+    <section class="use-cases" aria-labelledby="use-cases-title">
+      <div class="section-heading">
+        <p class="eyebrow">Where this fits</p>
+        <h2 id="use-cases-title">One gate before irreversible execution</h2>
+      </div>
+      <div class="use-case-grid">
+        <article>
+          <span>Agents</span>
+          <h3>Policy-bound execution</h3>
+          <p>Agent proposes a trade, payout, refund, or configuration change. Decide returns a verdict before the wallet prompt appears.</p>
+        </article>
+        <article>
+          <span>DAOs</span>
+          <h3>Treasury memory</h3>
+          <p>Each payout can carry a decision hash that links evidence, quorum, policy checks, and the final operator memo.</p>
+        </article>
+        <article>
+          <span>Apps</span>
+          <h3>Support and marketplace gates</h3>
+          <p>Refunds, credits, access changes, and dispute outcomes become deterministic packets instead of one-off judgment calls.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Krafthaus</span>
+    <a href="https://www.decide.fyi/" target="_blank" rel="noopener">Powered by Decide API</a>
+    <a href="https://signalnio.com/stack" target="_blank" rel="noopener">Signalnio stack</a>
+  </footer>
+</body>
+</html>

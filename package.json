@@ -1,0 +1,46 @@
+{
+  "name": "krafthaus",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app-utils.js",
+  "directories": {
+    "doc": "docs",
+    "example": "example",
+    "lib": "lib"
+  },
+  "scripts": {
+    "generate:research-paper": "node scripts/generate-research-paper-pdf.js",
+    "test": "npm run test:workspace-credits && npm run test:stripe-credit-webhook && npm run test:decision && npm run test:dag-runner && npm run test:live-workflow && npm run test:live-case-storage && npm run test:live-case-publish && npm run test:pilot-report-endpoint && npm run test:live-case-links && npm run test:decision-outcome && npm run test:pdf-regression && npm run test:solana-demo-coherence && npm run test:dashboard-auth",
+    "test:workspace-credits": "node scripts/workspace-credit-regression.js",
+    "test:stripe-credit-webhook": "node scripts/stripe-credit-webhook-regression.js",
+    "test:decision": "node scripts/decision-regression.js",
+    "test:dag-runner": "node scripts/dag-runner-regression.js",
+    "test:live-workflow": "node scripts/live-workflow-regression.js",
+    "test:live-case-storage": "node scripts/live-case-storage-regression.js",
+    "test:live-case-publish": "node scripts/live-case-publish-regression.js",
+    "test:pilot-report-endpoint": "node scripts/pilot-report-endpoint-regression.js",
+    "test:live-case-links": "node scripts/live-case-link-regression.js",
+    "test:decision-outcome": "node scripts/decision-outcome-regression.js",
+    "test:pdf-regression": "node scripts/pdf-regression.js",
+    "test:solana-demo-coherence": "node scripts/solana-demo-coherence-regression.js",
+    "test:dashboard-auth": "node scripts/dashboard-auth-regression.js",
+    "test:smoke": "CHECK_PILOT_INTAKE=${CHECK_PILOT_INTAKE:-0} CHECK_COMMERCIAL_READINESS=${CHECK_COMMERCIAL_READINESS:-0} ./scripts/smoke-check.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nodeblur/krafthaus.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nodeblur/krafthaus/issues"
+  },
+  "homepage": "https://github.com/nodeblur/krafthaus#readme",
+  "dependencies": {
+    "jose": "^4.15.9",
+    "katex": "^0.16.22",
+    "playwright": "^1.58.2"
+  }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Public Krafthaus service status for decision brief generation, workspace access, payment flow, and supporting APIs."/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="theme-color" content="#f7f5f0"/>
+  <meta property="og:title" content="Krafthaus Status"/>
+  <meta property="og:description" content="Public Krafthaus service status for decision brief generation, workspace access, payment flow, and supporting APIs."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Krafthaus"/>
+  <meta property="og:url" content="https://www.krafthaus.app/status"/>
+  <meta property="og:image" content="https://www.krafthaus.app/social-card.png"/>
+  <meta property="twitter:card" content="summary_large_image"/>
+  <meta property="twitter:title" content="Krafthaus Status"/>
+  <meta property="twitter:description" content="Public Krafthaus service status for decision brief generation, workspace access, payment flow, and supporting APIs."/>
+  <meta property="twitter:image" content="https://www.krafthaus.app/social-card.png"/>
+  <link rel="canonical" href="https://www.krafthaus.app/status"/>
+  <title>Krafthaus | Status</title>
+  <link rel="icon" href="/favicon.png?v=20260316b" type="image/png" sizes="32x32"/>
+  <link rel="shortcut icon" href="/favicon.ico?v=20260316b" type="image/x-icon"/>
+  <link rel="apple-touch-icon" href="/favicon.png?v=20260316b"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/styles.css?v=20260501c"/>
+  <script src="/app-utils.js" defer></script>
+  <script src="/status/status-ui.js?v=20260422a" defer></script>
+</head>
+<body class="status-page">
+  <a class="skip-link" href="#top">Skip to main content</a>
+  <header class="nav nav--site nav--utility">
+    <div class="container nav-inner">
+      <div class="nav-brand-group">
+        <a class="brand brand-wordmark" href="/" aria-label="Krafthaus home">
+          <img class="brand-wordmark-icon" src="/favicon.png?v=20260316b" alt="" aria-hidden="true" width="38" height="38"/>
+          <img class="brand-wordmark-image" src="/watermarkslimreal-alpha.png?v=20260417b" alt="Krafthaus" width="220" height="55"/>
+        </a>
+        <span class="nav-context-chip" id="status-context-chip">Public monitor</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="is-active" href="/status" aria-current="page">Status</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-signin-link" href="/workspace" data-auth-intent="signin">Sign in</a>
+      </div>
+    </div>
+    <nav class="container mobile-subnav mobile-subnav--site" aria-label="Section navigation">
+      <a class="is-active" href="/status" aria-current="page">Status</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/workspace" data-auth-intent="signin">Sign in</a>
+    </nav>
+  </header>
+  <script>
+    (function applyKrafthausAuthHint(doc, win) {
+      var hint = null;
+      try {
+        hint = JSON.parse(win.localStorage.getItem("krafthaus.authHint.v1") || "null");
+      } catch (error) {
+        void error;
+      }
+      if (!hint || !hint.signedIn) return;
+      var label = hint.userLabel ? "Workspace for " + hint.userLabel : "Workspace";
+      var links = doc.querySelectorAll('[data-auth-intent="signin"]');
+      for (var index = 0; index < links.length; index += 1) {
+        links[index].textContent = "Workspace";
+        links[index].setAttribute("href", "/workspace");
+        links[index].setAttribute("aria-label", label);
+      }
+    })(document, window);
+  </script>
+
+  <main class="status-main" id="top">
+    <section class="container status-shell decision-status-shell" id="decision-status-shell" aria-label="Decision status" hidden>
+      <p class="pill" id="decision-status-kicker">Decision status</p>
+      <h1 id="decision-status-title">Loading decision status</h1>
+      <p class="status-lead" id="decision-status-lead">Loading the current packet state and next step.</p>
+
+      <p class="status-message" id="decision-status-message">Loading decision status.</p>
+
+      <div class="status-summary-grid" id="decision-status-summary">
+        <article class="status-summary-card">
+          <span>Decision ID</span>
+          <strong id="decision-status-summary-id">--</strong>
+        </article>
+        <article class="status-summary-card">
+          <span>Current state</span>
+          <strong id="decision-status-summary-state">--</strong>
+        </article>
+        <article class="status-summary-card">
+          <span>Last updated</span>
+          <strong id="decision-status-summary-updated">--</strong>
+        </article>
+      </div>
+
+      <div class="status-progress" aria-label="Decision progress">
+        <article class="status-step" id="decision-progress-submitted">
+          <span>01</span>
+          <strong>Submitted</strong>
+        </article>
+        <article class="status-step" id="decision-progress-review">
+          <span>02</span>
+          <strong>Review</strong>
+        </article>
+        <article class="status-step" id="decision-progress-confirmed">
+          <span>03</span>
+          <strong>Confirmed</strong>
+        </article>
+        <article class="status-step" id="decision-progress-execution">
+          <span>04</span>
+          <strong>Run live</strong>
+        </article>
+        <article class="status-step" id="decision-progress-ready">
+          <span>05</span>
+          <strong>Ready</strong>
+        </article>
+      </div>
+
+      <div class="status-panels">
+        <article class="status-panel">
+          <h2 id="decision-status-fixes-title">What to fix now</h2>
+          <p id="decision-status-fixes-copy">Loading the next action.</p>
+          <ul class="status-timeline-list" id="decision-status-fixes-list"></ul>
+        </article>
+
+        <article class="status-panel">
+          <h2>Packet details</h2>
+          <ul class="status-timeline-list" id="decision-status-details-list"></ul>
+        </article>
+      </div>
+
+      <article class="status-panel">
+        <h2>Next step</h2>
+        <p id="decision-status-next-step">Open workspace to continue from your decision list.</p>
+        <div class="status-action-row">
+          <a class="button primary" href="/workspace" id="decision-status-workspace-link">Open workspace</a>
+          <a class="button ghost" href="/status" id="decision-status-monitor-link">Open public monitor</a>
+          <a class="button ghost" href="#" id="decision-status-memo-link" hidden target="_blank" rel="noopener noreferrer">Open memo PDF</a>
+          <a class="button ghost" href="#" id="decision-status-audit-link" hidden target="_blank" rel="noopener noreferrer">Open audit PDF</a>
+        </div>
+      </article>
+
+      <article class="status-panel" id="decision-status-timeline-panel" hidden>
+        <h2>Latest updates</h2>
+        <ul class="status-timeline-list" id="decision-status-timeline"></ul>
+      </article>
+    </section>
+
+    <section class="container status-shell status-monitor-shell" id="status-monitor-shell" aria-label="Public monitor">
+      <h1>Krafthaus system status</h1>
+      <p class="status-lead">
+        External monitor coverage for Krafthaus endpoints, sourced from UptimeRobot monitor state.
+      </p>
+
+      <article class="status-monitor-primary" aria-live="polite">
+        <div class="status-monitor-head">
+          <h2>Primary runtime monitor (UptimeRobot)</h2>
+          <span class="monitor-pill" id="uptime-state">Checking</span>
+        </div>
+        <p id="uptime-detail">Loading uptime monitor ratios.</p>
+
+        <div class="uptime-strip" role="group" aria-label="Last 24 hours uptime timeline">
+          <div class="uptime-strip-head">
+            <span>Last 24 hours</span>
+            <span id="uptime-24h-ratio">--</span>
+          </div>
+          <div class="uptime-strip-bars" id="uptime-24h-bars" aria-live="polite"></div>
+          <p class="uptime-strip-foot" id="uptime-24h-summary">Loading monitor timeline.</p>
+        </div>
+      </article>
+
+      <p class="monitor-suite-meta" id="monitor-suite-summary">Loading monitor suite.</p>
+      <p class="monitor-suite-hint" id="monitor-suite-hint" hidden></p>
+
+      <div class="monitor-suite-table-wrap" role="region" aria-label="Monitor suite table">
+        <table class="monitor-suite-table">
+          <thead>
+            <tr>
+              <th>Monitor</th>
+              <th>Status</th>
+              <th>Interval</th>
+              <th>30d uptime</th>
+              <th>90d uptime</th>
+              <th>Endpoint</th>
+            </tr>
+          </thead>
+          <tbody id="monitor-suite-table-body">
+            <tr>
+              <td colspan="6">Loading monitor suite.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="status-note">
+        Source links: <a href="/api/health" target="_blank" rel="noopener noreferrer">/api/health</a>,
+        <a href="/api/readiness" target="_blank" rel="noopener noreferrer">/api/readiness</a>,
+        <a href="/api/decision-metrics" target="_blank" rel="noopener noreferrer">/api/decision-metrics</a>,
+        <a href="/api/uptime" target="_blank" rel="noopener noreferrer">/api/uptime</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-inline-copy">
+        Krafthaus · Built by <a href="https://signalnio.com/stack" target="_blank" rel="noopener noreferrer">Signalnio</a>
+        · Powered by <a href="https://decide.fyi" target="_blank" rel="noopener noreferrer">Decide.fyi Decision API</a>
+      </p>
+      <div class="footer-links">
+        <span class="footer-status"><span class="footer-status-dot" aria-hidden="true"></span>All systems operational</span>
+        <a data-contact-email href="#email">hello [at] krafthaus.app</a>
+        <a href="https://x.com/krafthaushq" target="_blank" rel="noopener noreferrer">@krafthaushq</a>
+      </div>
+    </div>
+    <div class="container footer-utility-links" aria-label="Footer links">
+      <a href="/status">Status</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const address = ["hello", "krafthaus.app"].join(String.fromCharCode(64));
+      document.querySelectorAll("[data-contact-email]").forEach((node) => {
+        node.setAttribute("href", `mailto:${address}`);
+        node.textContent = address;
+      });
+    })();
+  </script>
+</body>
+</html>

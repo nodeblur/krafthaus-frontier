@@ -1,0 +1,35 @@
+{
+  "id": "short",
+  "request": {
+    "request_id": "fx-short-001",
+    "decision_type": "pricing_anchor",
+    "prompt": "Should we ship the $15 starter anchor this sprint?",
+    "context": {
+      "goal": "Increase self-serve conversion this sprint.",
+      "constraints": ["Keep support load within cap", "Keep margin above floor"],
+      "options": ["yes", "no"],
+      "inputs": {
+        "baseline_conversion": "12.0%",
+        "target_conversion": "14.0%"
+      }
+    }
+  },
+  "upstream": {
+    "decision": {
+      "recommended_option": "yes",
+      "confidence": 0.78
+    },
+    "scorecard": [
+      { "option": "yes", "score": 0.91, "confidence": 0.78, "impact": "+2.1pp", "risk": "low", "rank": 1 },
+      { "option": "no", "score": 0.55, "confidence": 0.63, "impact": "+0.4pp", "risk": "medium", "rank": 2 }
+    ],
+    "tradeoffs": ["Higher support risk vs faster conversion lift."],
+    "next_actions": ["Confirm readiness with support lead.", "Launch within one sprint cycle."],
+    "citations": [{ "title": "Internal pilot benchmark", "url": "https://example.com/benchmark" }],
+    "request_id": "up-short-001"
+  },
+  "expect": {
+    "http_status": 200,
+    "status": "degraded"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "packet_id": "dpk_2026_usage_0001",
+  "schema_version": "1.0.0",
+  "created_at": "2026-03-06T14:11:02Z",
+  "pack_type": "usage_billing_policy",
+  "risk_tier": "medium",
+  "owner_team": "revenue_ops",
+  "operator_id": "op_207",
+  "question": "Should we use automatic overage billing or burst packs for extra API usage this cycle?",
+  "decision_mode": "single_winner_yes_no",
+  "decision_deadline": "2026-03-27",
+  "options": [
+    { "id": "opt_a", "label": "Burst packs only (manual top-up)" },
+    { "id": "opt_b", "label": "Automatic overage billing above plan capacity" },
+    { "id": "opt_c", "label": "Hybrid: burst default + optional capped auto-overage" }
+  ],
+  "evidence": {
+    "votes_total": 142,
+    "votes_by_option": {
+      "opt_a": 36,
+      "opt_b": 39,
+      "opt_c": 67
+    },
+    "lead_margin_pp": 19.0,
+    "segment_count": 5,
+    "segment_consistency_ratio": 0.78,
+    "freshness_hours": 22
+  },
+  "signal_quality": {
+    "score": 0.86,
+    "components": {
+      "reliability": 0.88,
+      "freshness": 0.84,
+      "noise": 0.85,
+      "consistency": 0.79
+    },
+    "method_version": "sqs-v1",
+    "evaluated_at": "2026-03-06T14:08:10Z"
+  },
+  "gates": {
+    "min_votes_total": 120,
+    "min_lead_margin_pp": 12,
+    "min_segment_consistency_ratio": 0.7,
+    "max_freshness_hours": 120
+  },
+  "constraints": {
+    "max_logo_churn_pct": 2.0,
+    "min_support_sla_pct": 95,
+    "require_explicit_spend_caps": true,
+    "require_usage_alerts": true
+  },
+  "decision": {
+    "candidate_option_id": "opt_c",
+    "gate_passed": true,
+    "state": "gate_ready"
+  },
+  "runtime": {
+    "provider": "decidefyi",
+    "request": {
+      "question": "Approve option opt_c for packet dpk_2026_usage_0001 this cycle?",
+      "mode": "single",
+      "context": {
+        "packet_id": "dpk_2026_usage_0001",
+        "pack_type": "usage_billing_policy",
+        "candidate_option_id": "opt_c",
+        "evidence": {
+          "votes_total": 142,
+          "lead_margin_pp": 19.0,
+          "segment_consistency_ratio": 0.78,
+          "freshness_hours": 22
+        },
+        "signal_quality": {
+          "score": 0.86,
+          "components": {
+            "reliability": 0.88,
+            "freshness": 0.84,
+            "noise": 0.85,
+            "consistency": 0.79
+          }
+        },
+        "gates": {
+          "min_votes_total": 120,
+          "min_lead_margin_pp": 12,
+          "min_segment_consistency_ratio": 0.7,
+          "max_freshness_hours": 120
+        }
+      }
+    },
+    "response": {
+      "verdict": "yes",
+      "request_id": "req_usage_9k2m4",
+      "decided_at": "2026-03-06T14:11:02Z"
+    }
+  },
+  "execution": {
+    "status": "actioned",
+    "actioned_at": "2026-03-06T15:05:00Z"
+  },
+  "outcome": {
+    "status": "closed",
+    "outcome_class": "SUCCESS",
+    "was_overridden": false,
+    "override_reason_code": null,
+    "reversed": false,
+    "reversal_reason_code": null,
+    "primary_kpi_name": "expansion_mrr_near_capacity_accounts",
+    "primary_kpi_baseline": 8700,
+    "primary_kpi_observed": 12040,
+    "evaluation_window_days": 45,
+    "closed_at": "2026-04-20T15:05:00Z"
+  }
+}

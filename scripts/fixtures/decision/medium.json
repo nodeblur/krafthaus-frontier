@@ -1,0 +1,54 @@
+{
+  "id": "medium",
+  "request": {
+    "request_id": "fx-medium-001",
+    "decision_type": "feature_priority",
+    "prompt": "Which onboarding investment should we execute first this cycle?",
+    "context": {
+      "goal": "Improve activation while preserving implementation bandwidth.",
+      "constraints": [
+        "No changes that add more than 2 engineering weeks",
+        "Must preserve current policy constraints",
+        "Must be measurable within one sprint"
+      ],
+      "options": [
+        "guided_checklist",
+        "sample_workspace",
+        "email_nudge_sequence"
+      ],
+      "inputs": {
+        "current_activation_rate": "31%",
+        "target_activation_rate": "35%",
+        "team_capacity_weeks": 2
+      }
+    }
+  },
+  "upstream": {
+    "recommended_option": "guided_checklist",
+    "confidence": "72%",
+    "scorecard": [
+      { "option": "guided_checklist", "score": 0.87, "confidence": "72%", "impact": "+3.1pp", "risk": "low", "rank": 1 },
+      { "option": "sample_workspace", "score": 0.76, "confidence": "68%", "impact": "+2.3pp", "risk": "medium", "rank": 2 },
+      { "option": "email_nudge_sequence", "score": 0.62, "confidence": "59%", "impact": "+1.4pp", "risk": "medium", "rank": 3 }
+    ],
+    "tradeoffs": [
+      "Checklist wins on activation forecast and delivery confidence.",
+      "Sample workspace has stronger long-tail effect but higher implementation risk."
+    ],
+    "next_actions": [
+      "Finalize instrumentation before release.",
+      "Publish decision packet to PM and Product Ops."
+    ],
+    "citations": [
+      { "title": "Quarterly experiment ledger" },
+      "Onboarding benchmark cohort"
+    ],
+    "meta": {
+      "request_id": "up-medium-001"
+    }
+  },
+  "expect": {
+    "http_status": 200,
+    "status": "degraded"
+  }
+}
